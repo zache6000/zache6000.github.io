@@ -401,7 +401,7 @@
     $$("[data-site-name]", root).forEach(el => { const p = byId(S[el.dataset.siteName]); if (p) el.textContent = p.name; });
     $$("[data-need-old]", root).forEach(el => { if (!tokens().old) el.style.display = "none"; });
     $$("[data-need-pack]", root).forEach(el => { if (!C.pack) el.style.display = "none"; });
-    $$("[data-drop-date]", root).forEach(el => { const d = new Date(C.nextDrop); if (!isNaN(d)) el.textContent = d.toLocaleDateString("fr-FR", { timeZone: "Africa/Casablanca", day: "2-digit", month: "2-digit" }).replace(/\D+/g, "."); });
+    $$("[data-drop-date]", root).forEach(el => { const m = /^\d{4}-(\d{2})-(\d{2})/.exec(String(C.nextDrop || "")); if (m) el.textContent = m[2] + "." + m[1]; });
     if (C.showDrop === false) $$("[data-drop]", root).forEach(el => el.style.display = "none");
   }
 
