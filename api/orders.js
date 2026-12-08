@@ -1,7 +1,7 @@
 import { saveJSON, body, clean, cleanText, throttled } from "./_store.js";
 
-const PRODUCTS = ["new-future", "radio-dreams", "static-frequency", "lost-souls"];
-const SIZES = ["XS", "S", "M", "L", "XL", "XXL"];
+const isId = v => /^[a-z0-9][a-z0-9-]{0,39}$/.test(String(v || ""));
+const isSize = v => /^[A-Z0-9]{1,6}$/.test(v);
 const num = (v, max) => { const n = Math.round(Number(v)); return Number.isFinite(n) && n >= 0 ? Math.min(n, max) : 0; };
 
 export default async function handler(req, res) {
@@ -12,7 +12,7 @@ export default async function handler(req, res) {
     if (throttled(req, 6, "order")) return res.status(429).json({ error: "Too many" });
     const items = (Array.isArray(b.items) ? b.items : []).slice(0, 20)
       .map(i => ({ id: String(i.id), name: clean(i.name, 40), size: String(i.size).toUpperCase(), qty: num(i.qty, 10), price: num(i.price, 5000) }))
-      .filter(i => PRODUCTS.includes(i.id) && SIZES.includes(i.size) && i.qty > 0);
+      .filter(i => isId(i.id) && isSize(i.size) && i.qty > 0);
     const name = clean(b.name, 60), phone = clean(b.phone, 30).replace(/[^\d+ ]/g, ""), city = clean(b.city, 60), address = clean(b.address, 200);
     if (!items.length || name.length < 2 || phone.replace(/\D/g, "").length < 9 || city.length < 2 || address.length < 4) return res.status(400).json({ error: "Invalid" });
     let ref = String(b.ref || "");

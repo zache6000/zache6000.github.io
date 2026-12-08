@@ -1,4 +1,6 @@
-import { saveJSON, body, readJSON, removePath, listAll, bust, writeReviewsSnapshot, REVIEWS_SNAPSHOT } from "./_store.js";
+import { saveJSON, body, readJSON, removePath, listAll, bust, writeReviewsSnapshot, REVIEWS_SNAPSHOT, CATALOG, cleanCatalog, newId } from "./_store.js";
+import { put } from "@vercel/blob";
+import { dangerouslyDeleteByTag, invalidateByTag } from "@vercel/functions";
 
 const ORDER_STATUS = ["new", "confirmed", "shipped", "delivered", "cancelled"];
 const MSG_STATUS = ["new", "done"];
@@ -88,6 +90,33 @@ export default async function handler(req, res) {
       if (!/^(orders|messages|subscribers)\/[A-Za-z0-9._-]+\.json$/.test(path)) return res.status(400).json({ error: "Bad path" });
       await removePath(path);
       bust(); return res.status(200).json({ ok: true });
+    }
+    /* ---------- catalogue editor ---------- */
+    if (b.action === "catalog") {
+      const r = await readJSON(CATALOG);
+      return res.status(200).json({ catalog: r ? r.data : null });
+    }
+    if (b.action === "catalog-save") {
+      const cur = await readJSON(CATALOG);
+      const curV = cur && cur.data ? cur.data.v || 0 : 0;
+      if (b.base !== undefined && Number(b.base || 0) !== Number(curV)) return res.status(409).json({ error: "Conflict", v: curV });
+      const doc = { ...cleanCatalog(b.catalog), v: Date.now(), at: new Date().toISOString() };
+      if (!doc.products.length) return res.status(400).json({ error: "No products" });
+      await saveJSON(CATALOG, doc, { mutable: true });
+      try { await dangerouslyDeleteByTag("catalog"); } catch (e) { try { await invalidateByTag("catalog"); } catch (_) {} }
+      return res.status(200).json({ ok: true, v: doc.v, catalog: doc });
+    }
+    if (b.action === "upload") {
+      const m = /^data:(image\/(webp|jpeg|png));base64,([A-Za-z0-9+/=]+)$/.exec(String(b.data || ""));
+      if (!m) return res.status(400).json({ error: "Bad image" });
+      const buf = Buffer.from(m[3], "base64");
+      if (buf.length > 3.5 * 1024 * 1024) return res.status(413).json({ error: "Too big" });
+      const sig = buf.slice(0, 12).toString("binary");
+      const ok = (m[2] === "jpeg" && buf[0] === 0xff && buf[1] === 0xd8) || (m[2] === "png" && sig.startsWith("\x89PNG")) || (m[2] === "webp" && sig.startsWith("RIFF") && sig.slice(8, 12) === "WEBP");
+      if (!ok) return res.status(400).json({ error: "Bad image" });
+      const ext = m[2] === "jpeg" ? "jpg" : m[2];
+      const r = await put(`media/${newId()}.${ext}`, buf, { access: "public", contentType: m[1], addRandomSuffix: false });
+      return res.status(200).json({ ok: true, url: r.url });
     }
     return res.status(400).json({ error: "Bad action" });
   } catch (e) {

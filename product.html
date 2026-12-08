@@ -14,10 +14,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&family=Noto+Kufi+Arabic:wght@400;600;800;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/css/style.css?v=da95989965">
-<script src="/assets/js/i18n.js?v=66c30a81e6" defer></script>
-<script src="/assets/js/products.js?v=2a9dbe9080" defer></script>
-<script src="/assets/js/app.js?v=4063b6ee87" defer></script>
+<link rel="stylesheet" href="/assets/css/style.css?v=a4f9e81019">
+<script>window.OG_CAT=fetch("/api/catalog").then(function(r){return r.ok?r.json():null}).catch(function(){return null});</script>
+<script src="/assets/js/i18n.js?v=34eb00926a" defer></script>
+<script src="/assets/js/products.js?v=197e72fc6b" defer></script>
+<script src="/assets/js/app.js?v=08882b930d" defer></script>
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
 <script defer src="/_vercel/insights/script.js"></script>
 </head>
@@ -43,12 +44,12 @@
     <h2 class="display h-md" id="sg-title" data-i18n="sg.title"></h2>
     <p style="color:var(--muted)" data-i18n="sg.lede"></p>
     <table class="fit-table"><tbody>
-      <tr><td data-i18n="sg.chest"></td><td>60 cm</td></tr>
-      <tr><td data-i18n="sg.length"></td><td>68 cm</td></tr>
-      <tr><td data-i18n="sg.shoulder"></td><td>60 cm</td></tr>
-      <tr><td data-i18n="sg.sleeve"></td><td>59 cm</td></tr>
-      <tr><td data-i18n="sg.hem"></td><td>50 cm</td></tr>
-      <tr><td data-i18n="sg.hood"></td><td>38 cm</td></tr>
+      <tr><td data-i18n="sg.chest"></td><td data-sg="chest">60 cm</td></tr>
+      <tr><td data-i18n="sg.length"></td><td data-sg="length">68 cm</td></tr>
+      <tr><td data-i18n="sg.shoulder"></td><td data-sg="shoulder">60 cm</td></tr>
+      <tr><td data-i18n="sg.sleeve"></td><td data-sg="sleeve">59 cm</td></tr>
+      <tr><td data-i18n="sg.hem"></td><td data-sg="hem">50 cm</td></tr>
+      <tr><td data-i18n="sg.hood"></td><td data-sg="hood">38 cm</td></tr>
     </tbody></table>
     <p style="margin-bottom:0;font-size:15px" data-i18n="sg.note"></p>
   </div>
@@ -56,8 +57,9 @@
 
 <script>
 document.addEventListener("og:ready", () => {
-  const { $, $$, P, C, esc, money, byId, img, I, L, t, Cart, toast, Lightbox, cardHTML, priceHTML, reveal, sizesOf } = OG;
+  const { $, $$, P, C, esc, money, byId, img, I, L, t, Cart, toast, Lightbox, cardHTML, priceHTML, reveal, sizesOf, kindOf } = OG;
   const p = byId(new URLSearchParams(location.search).get("id")) || P[0];
+  if (!p) { location.replace("shop.html"); return; }
   const imgs = p.images.map(img);
   document.title = p.name + " — OFFGRID Streetwear";
   $("#crumb").textContent = p.name;
@@ -67,7 +69,7 @@ document.addEventListener("og:ready", () => {
     <div class="pdp-gallery">
       <div class="pdp-main" id="main-img" role="button" tabindex="0" aria-label="${esc(p.name)}">
         <img id="main-src" src="${imgs[0]}" alt="${esc(p.name)}">
-        <span class="badge">${t("price.save")}</span>
+        ${p.soldOut ? `<span class="badge badge-sold">${t("card.soldout")}</span>` : (p.oldPrice ? `<span class="badge">-${Math.round((1 - p.price / p.oldPrice) * 100)}%</span>` : "")}
         ${imgs.length > 1 ? `<button class="pdp-nav prev" type="button" aria-label="←">${I.left}</button>
         <button class="pdp-nav next" type="button" aria-label="→">${I.right}</button>
         <span class="pdp-count mono" id="img-count"></span>` : ""}
@@ -76,24 +78,24 @@ document.addEventListener("og:ready", () => {
     </div>
     <div class="pdp-info">
       <div style="display:flex;flex-direction:column;gap:12px">
-        <span class="mono eyebrow">Hoodie oversize — ${esc(L(p.color))}</span>
+        <span class="mono eyebrow">${esc(kindOf(p, "Hoodie oversize"))} — ${esc(L(p.color))}</span>
         <h1 class="display h-lg">${esc(p.name)}</h1>
-        <span class="mono" style="color:var(--muted)">${esc(L(p.tagline))}</span>
+        <span class="mono" style="color:var(--muted)">${esc(L(p.tagline) || "")}</span>
       </div>
       <div class="pdp-price">${priceHTML(p, true)}<span class="mono" style="display:flex;align-items:center;gap:8px"><span class="swatch" style="background:${p.color.hex}"></span>${esc(L(p.color))}</span></div>
-      <div class="pack-line"><b>${t("pack.short")}</b><span>${t("pack.line")}</span></div>
+      ${C.pack ? `<div class="pack-line"><b>${t("pack.short")}</b><span>${t("pack.line")}</span></div>` : ""}
       ${p.photos ? "" : `<div class="soon-note"><b>${t("pdp.soontitle")}</b><span>${t("pdp.soontxt")}</span></div>`}
-      <p style="margin:0;font-size:17px;line-height:1.7">${esc(L(p.description))}</p>
+      <p style="margin:0;font-size:17px;line-height:1.7">${esc(L(p.description) || "")}</p>
       <div>
         <div class="opt-label"><span class="mono">${t("pdp.size")} — <span id="size-label">${t("pdp.choose")}</span></span><button class="link-btn mono" type="button" id="open-sg">${t("pdp.guide")}</button></div>
         <div class="sizes" id="sizes" role="group" aria-label="${t("pdp.size")}">${sizesOf(p).map(s=>`<button type="button" data-s="${s}" aria-pressed="false">${s}</button>`).join("")}</div>
       </div>
       <div class="buy-row">
         <div class="qty" role="group" aria-label="${t("pdp.qty")}"><button type="button" id="q-minus" aria-label="−">−</button><span id="q-val">1</span><button type="button" id="q-plus" aria-label="+">+</button></div>
-        <button class="btn btn-dark" type="button" id="add">${t("pdp.add")}</button>
+        <button class="btn btn-dark" type="button" id="add"${p.soldOut ? " disabled" : ""}>${p.soldOut ? t("card.soldout") : t("pdp.add")}</button>
       </div>
-      <button class="btn btn-outline btn-block" type="button" id="buy-now">${t("pdp.buy")}</button>
-      <p class="mono stock-line"><span class="dot"></span>${t("pdp.stock")}</p>
+      ${p.soldOut ? "" : `<button class="btn btn-outline btn-block" type="button" id="buy-now">${t("pdp.buy")}</button>`}
+      <p class="mono stock-line${p.soldOut ? " sold" : ""}"><span class="dot"></span>${p.soldOut ? t("pdp.soldout") : t("pdp.stock")}</p>
       <div class="perks">
         <div class="perk">${I.cotton}<span>${t("pdp.perk1")}</span></div>
         <div class="perk">${I.fit}<span>${t("pdp.perk2")}</span></div>
@@ -133,13 +135,16 @@ document.addEventListener("og:ready", () => {
   $("#q-minus").onclick = () => { qty = Math.max(1, qty-1); $("#q-val").textContent = qty; };
   $("#q-plus").onclick = () => { qty = Math.min(10, qty+1); $("#q-val").textContent = qty; };
   function add() {
+    if (p.soldOut) return false;
     if (!size) { const s = $("#sizes"); s.classList.remove("shake"); void s.offsetWidth; s.classList.add("shake");
       $("#size-label").textContent = t("pdp.chooseplease"); s.scrollIntoView({ behavior: "smooth", block: "center" }); return false; }
     Cart.add(p.id, size, qty); toast(`${p.name} · ${size} — ${t("toast.added")}`); return true;
   }
   $("#add").onclick = add;
   $("#sb-add").onclick = add;
-  $("#buy-now").onclick = () => { if (add()) location.href = "checkout.html"; };
+  if ($("#buy-now")) $("#buy-now").onclick = () => { if (add()) location.href = "checkout.html"; };
+  if (p.soldOut) $("#sb-add").disabled = true;
+  const sg = C.sizeGuide || {}; $$("[data-sg]").forEach(td => { if (sg[td.dataset.sg]) td.textContent = sg[td.dataset.sg]; });
 
   $("#sb-name").textContent = p.name; $("#sb-price").textContent = money(p.price);
   const io = new IntersectionObserver(([en]) => $("#sticky-buy").classList.toggle("on", !en.isIntersecting && en.boundingClientRect.top < 0));

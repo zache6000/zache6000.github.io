@@ -1,6 +1,6 @@
 import { saveJSON, body, clean, cleanText, newId, readJSON, listAll, writeReviewsSnapshot, REVIEWS_SNAPSHOT, throttled } from "./_store.js";
 
-const PRODUCTS = ["new-future", "radio-dreams", "static-frequency", "lost-souls"];
+const isId = v => /^[a-z0-9][a-z0-9-]{0,39}$/.test(String(v || ""));
 let mem = null; // { t, reviews }
 
 async function approvedReviews() {
@@ -26,7 +26,7 @@ export default async function handler(req, res) {
       if (throttled(req, 4, "review")) return res.status(429).json({ error: "Too many" });
       const name = clean(b.name, 40), text = cleanText(b.text, 600);
       const rating = Math.max(1, Math.min(5, parseInt(b.rating, 10) || 5));
-      const product = PRODUCTS.includes(b.product) ? b.product : "";
+      const product = isId(b.product) ? b.product : "";
       if (name.length < 2 || text.length < 5) return res.status(400).json({ error: "Invalid" });
       const id = newId();
       await saveJSON(`reviews/pending/${id}.json`, { id, name, product, rating, text, lang: ["fr", "en", "ar"].includes(b.lang) ? b.lang : "fr", at: new Date().toISOString() });

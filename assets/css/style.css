@@ -514,3 +514,9 @@ img,video{max-width:100%}
 .consent{display:flex;gap:12px;align-items:flex-start;font-size:14px;line-height:1.55;cursor:pointer}
 .consent input{width:20px;height:20px;flex:0 0 20px;margin:2px 0 0;accent-color:var(--ink,#111)}
 .field label.consent{font-family:inherit;text-transform:none;letter-spacing:0;font-size:14px;font-weight:500;line-height:1.55;opacity:1;display:flex;align-items:flex-start;gap:12px;margin:4px 0 0}
+/* catalogue: sold out + editable photos */
+.badge-sold{background:#141414;color:#f3f0e8}
+.card.sold .card-media img{filter:grayscale(.85);opacity:.8}
+.stock-line.sold .dot{background:#9a9a9a;box-shadow:none;animation:none}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+img[data-site-img]:not([src]){opacity:0}

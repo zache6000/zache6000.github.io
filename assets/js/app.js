@@ -1,6 +1,33 @@
 /* OFFGRID — shared site logic: i18n, layout, cart, drawer, toast, lightbox, countdown, newsletter */
 (function () {
-  const C = window.OFFGRID_CONFIG, P = window.OFFGRID_PRODUCTS, D = window.OFFGRID_I18N;
+  /* ---------- editable catalogue (admin) ---------- */
+  let domReady = document.readyState === "complete";
+  document.addEventListener("DOMContentLoaded", () => { domReady = true; });
+  const clone = o => JSON.parse(JSON.stringify(o || null));
+  window.OFFGRID_SITE = window.OFFGRID_SITE || {};
+  window.OFFGRID_DEFAULTS = { config: clone(window.OFFGRID_CONFIG), products: clone(window.OFFGRID_PRODUCTS), site: clone(window.OFFGRID_SITE), i18n: clone(window.OFFGRID_I18N) };
+  function applyCatalog(c) {
+    if (!c || typeof c !== "object" || !Array.isArray(c.products) || !c.products.length) return;
+    const C = window.OFFGRID_CONFIG, P = window.OFFGRID_PRODUCTS, D = window.OFFGRID_I18N, S = window.OFFGRID_SITE, cf = c.config || {};
+    if (cf.pack) C.pack = cf.pack.qty >= 2 && cf.pack.price > 0 ? { qty: +cf.pack.qty, price: +cf.pack.price } : null;
+    if (cf.delivery) C.delivery = { casablanca: +cf.delivery.casablanca || 0, other: +cf.delivery.other || 0 };
+    if (Array.isArray(cf.sizes) && cf.sizes.length) C.sizes = cf.sizes;
+    ["instagram", "tiktok", "whatsapp", "nextDrop"].forEach(k => { if (cf[k]) C[k] = cf[k]; });
+    if (cf.showDrop === false) C.showDrop = false;
+    if (cf.sizeGuide) for (const k in cf.sizeGuide) if (cf.sizeGuide[k]) (C.sizeGuide = C.sizeGuide || {})[k] = cf.sizeGuide[k];
+    P.length = 0; c.products.filter(p => !p.hidden).forEach(p => P.push(p));
+    const st = c.site || {};
+    for (const k in st) { const v = st[k]; if (Array.isArray(v) ? v.length : v) S[k] = v; }
+    for (const l in (c.texts || {})) if (D[l]) Object.assign(D[l], c.texts[l]);
+  }
+  const CAT_WAIT = 2500;
+  Promise.race([window.OG_CAT || null, new Promise(r => setTimeout(() => r(null), CAT_WAIT))])
+    .catch(() => null)
+    .then(c => { try { applyCatalog(c); } catch (e) { console.error(e); } })
+    .then(start);
+
+  function start() {
+  const C = window.OFFGRID_CONFIG, P = window.OFFGRID_PRODUCTS, D = window.OFFGRID_I18N, S = window.OFFGRID_SITE;
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -18,7 +45,17 @@
   const lang = D[store.get("offgrid_lang", C.defaultLang)] ? store.get("offgrid_lang", C.defaultLang) : C.defaultLang;
   document.documentElement.lang = lang;
   document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
-  const t = (k, vars) => { let s = (D[lang] && D[lang][k]) ?? D.fr[k] ?? k; if (vars) for (const v in vars) s = s.replace("{" + v + "}", vars[v]); return s; };
+  let TOK = null;
+  const tokens = () => {
+    if (TOK) return TOK;
+    const base = P.filter(p => !p.soldOut).sort((a, b) => a.price - b.price)[0] || P[0] || {};
+    return TOK = { price: base.price || "", old: base.oldPrice || "", pack: C.pack ? C.pack.price : "", qty: C.pack ? C.pack.qty : "", deliv: C.delivery ? C.delivery.other : "" };
+  };
+  const t = (k, vars) => {
+    let s = (D[lang] && D[lang][k]) ?? D.fr[k] ?? k;
+    if (vars) for (const v in vars) s = s.replace("{" + v + "}", vars[v]);
+    return typeof s === "string" && s.includes("{") ? s.replace(/\{(price|old|pack|qty|deliv)\}/g, (m, x) => tokens()[x]) : s;
+  };
   const L = o => (o && typeof o === "object") ? (o[lang] || o.fr) : o;
   function setLang(l) { store.set("offgrid_lang", l); const u = new URL(location.href); u.searchParams.delete("lang"); location.replace(u.toString()); }
   function applyI18n(root = document) {
@@ -31,7 +68,9 @@
   const cur = lang === "ar" ? "درهم" : C.currency;
   const money = n => Number(n).toLocaleString(numLocale, { maximumFractionDigits: 0 }) + " " + cur;
   const byId = id => P.find(p => p.id === id);
-  const img = n => "/assets/img/" + n + ".webp";
+  const BLANK = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 4 5'%3E%3Crect width='4' height='5' fill='%23e9e6df'/%3E%3C/svg%3E";
+  const img = n => !n ? BLANK : (/^(https?:|\/|data:)/.test(n) ? n : "/assets/img/" + n + ".webp");
+  const kindOf = (p, def) => L(p && p.kind) || def || "Hoodie";
   const igUrl = "https://www.instagram.com/" + C.instagram + "/";
   const igDm = "https://ig.me/m/" + C.instagram;
   const ttUrl = "https://www.tiktok.com/@" + C.tiktok;
@@ -64,7 +103,7 @@
 
   /* ---------- cart ---------- */
   const Cart = {
-    items() { return store.get("offgrid_cart", []).filter(i => byId(i.id) && sizesOf(byId(i.id)).includes(i.size)); },
+    items() { return store.get("offgrid_cart", []).filter(i => byId(i.id) && !byId(i.id).soldOut && sizesOf(byId(i.id)).includes(i.size)); },
     save(items) { store.set("offgrid_cart", items); Cart.render(); },
     add(id, size, qty = 1) {
       const items = Cart.items();
@@ -149,6 +188,7 @@
   }
   const pad = n => String(n).padStart(2, "0");
   function tickCountdowns() {
+    if (C.showDrop === false) return;
     const p = cdParts();
     $$("[data-cd-inline]").forEach(el => {
       el.innerHTML = p ? `${t("announce.drop")} · <b>${p.d}${t("cd.d")} ${pad(p.h)}${t("cd.h")} ${pad(p.m)}${t("cd.m")} ${pad(p.s)}${t("cd.s")}</b>` : t("announce.live");
@@ -173,7 +213,7 @@
     const navHTML = links.map(([h, k]) => `<a href="/${h}.html"${page === h ? ' aria-current="page"' : ""}>${t(k)}</a>`).join("");
     document.body.insertAdjacentHTML("afterbegin", `
       <a href="#main" class="sr-only">${t("a11y.skip")}</a>
-      <div class="announce"><span data-cd-inline></span><span aria-hidden="true">✦</span><span>${t("pack.short")}</span><span aria-hidden="true">✦</span><span>${t("announce.cod")}</span><span aria-hidden="true">✦</span><span>${t("announce.ship")}</span></div>
+      <div class="announce">${[C.showDrop === false ? "" : "<span data-cd-inline></span>", C.pack ? `<span>${t("pack.short")}</span>` : "", `<span>${t("announce.cod")}</span>`, `<span>${t("announce.ship")}</span>`].filter(Boolean).join('<span aria-hidden="true">✦</span>')}</div>
       <header class="header${document.body.dataset.solid ? " solid" : ""}" id="header">
         <div class="container header-in">
           <a class="logo" href="/index.html" aria-label="OFFGRID"><span class="logo-mark" role="img" aria-label="OFFGRID Streetwear"></span></a>
@@ -305,25 +345,26 @@
 
   /* ---------- product card ---------- */
   function cardHTML(p) {
-    return `<article class="card reveal" data-color="${p.color.key}">
+    const badge = p.soldOut ? t("card.soldout") : (!p.photos ? t("card.soon") : (p.oldPrice ? "-" + Math.round((1 - p.price / p.oldPrice) * 100) + "%" : ""));
+    return `<article class="card reveal${p.soldOut ? " sold" : ""}" data-color="${p.color.key}">
       <div class="card-media">
         <a href="/product.html?id=${p.id}" aria-label="${esc(p.name)}"></a>
         <img src="${img(p.card)}" alt="${esc(p.name)}" loading="lazy">
         ${p.photos ? `<img class="img-hover" src="${img(p.hover)}" alt="" loading="lazy">` : ""}
-        <span class="badge">${p.photos ? t("price.save") : t("card.soon")}</span>
-        <div class="quick"><p class="mono">${t("card.quick")}</p><div class="quick-sizes">
+        ${badge ? `<span class="badge${p.soldOut ? " badge-sold" : ""}">${badge}</span>` : ""}
+        ${p.soldOut ? "" : `<div class="quick"><p class="mono">${t("card.quick")}</p><div class="quick-sizes">
           ${sizesOf(p).map(s => `<button type="button" data-quick="${p.id}" data-size="${s}" aria-label="${esc(p.name)} ${s}">${s}</button>`).join("")}
-        </div></div>
+        </div></div>`}
       </div>
       <div class="card-info">
-        <a href="/product.html?id=${p.id}"><div class="card-title">${esc(p.name)}</div><div class="card-sub mono">Hoodie · ${esc(L(p.color))}</div></a>
+        <a href="/product.html?id=${p.id}"><div class="card-title">${esc(p.name)}</div><div class="card-sub mono">${esc(kindOf(p))} · ${esc(L(p.color))}</div></a>
         <div style="display:flex;flex-direction:column;align-items:flex-end;gap:8px">${priceHTML(p)}
           <span class="swatch" style="background:${p.color.hex}" title="${esc(L(p.color))}"></span></div>
       </div></article>`;
   }
   document.addEventListener("click", e => {
     const b = e.target.closest("[data-quick]"); if (!b) return;
-    const p = byId(b.dataset.quick); Cart.add(p.id, b.dataset.size, 1);
+    const p = byId(b.dataset.quick); if (!p || p.soldOut) return; Cart.add(p.id, b.dataset.size, 1);
     toast(`${p.name} · ${b.dataset.size} — ${t("toast.added")}`);
   });
 
@@ -354,13 +395,25 @@
       <div class="review-foot"><b>${esc(r.name)}</b><span class="mono">${p ? esc(p.name) + " · " : ""}${t("rev.verified")}</span></div></article>`;
   }
 
-  window.OG = { reviewHTML, sizesOf, isCasa, deliveryFee, C, P, $, $$, esc, money, byId, img, I, L, t, lang, Cart, toast, Lightbox, cardHTML, priceHTML, stars, reveal, openCart, store, orderText, copy, igUrl, igDm, ttUrl, waUrl, newsForm, applyI18n };
+  function siteHooks(root = document) {
+    $$("[data-site-img]", root).forEach(el => { const v = S[el.dataset.siteImg]; if (v) el.src = img(v); });
+    $$("[data-site-link]", root).forEach(el => { const p = byId(S[el.dataset.siteLink]); if (p) el.href = "/product.html?id=" + p.id; else if (el.classList.contains("float-card")) el.style.display = "none"; });
+    $$("[data-site-name]", root).forEach(el => { const p = byId(S[el.dataset.siteName]); if (p) el.textContent = p.name; });
+    $$("[data-need-old]", root).forEach(el => { if (!tokens().old) el.style.display = "none"; });
+    $$("[data-need-pack]", root).forEach(el => { if (!C.pack) el.style.display = "none"; });
+    $$("[data-drop-date]", root).forEach(el => { const d = new Date(C.nextDrop); if (!isNaN(d)) el.textContent = d.toLocaleDateString("fr-FR", { timeZone: "Africa/Casablanca", day: "2-digit", month: "2-digit" }).replace(/\D+/g, "."); });
+    if (C.showDrop === false) $$("[data-drop]", root).forEach(el => el.style.display = "none");
+  }
 
-  document.addEventListener("DOMContentLoaded", () => {
+  window.OG = { S, kindOf, siteHooks, tokens, sizesOf, isCasa, deliveryFee, C, P, $, $$, esc, money, byId, img, I, L, t, lang, Cart, toast, Lightbox, cardHTML, priceHTML, stars, reveal, openCart, store, orderText, copy, igUrl, igDm, ttUrl, waUrl, newsForm, applyI18n };
+
+  function boot() {
     applyI18n();
-    layout(); Lightbox.bind(); Cart.render();
+    layout(); siteHooks(); Lightbox.bind(); Cart.render();
     tickCountdowns(); setInterval(tickCountdowns, 1000);
     document.dispatchEvent(new CustomEvent("og:ready"));
     reveal();
-  });
+  }
+  if (domReady) boot(); else document.addEventListener("DOMContentLoaded", boot);
+  }
 })();
