@@ -28,6 +28,8 @@
 
   function start() {
   const C = window.OFFGRID_CONFIG, P = window.OFFGRID_PRODUCTS, D = window.OFFGRID_I18N, S = window.OFFGRID_SITE;
+  /* a launch date that has passed (or is missing) hides the drop banner and countdown until a new date is set */
+  if (!(new Date(C.nextDrop).getTime() > Date.now())) C.showDrop = false;
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
