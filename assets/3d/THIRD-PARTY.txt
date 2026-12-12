@@ -5,8 +5,6 @@ Third-party assets used by the OFFGRID 3D view (also credited on /legal.html, se
   fern_02, dry_branches_medium_01, forest_leaves_03, mossy_cobblestone, castle_wall_slates, rusty_metal_02, bark_brown_02
 - ambientCG (https://ambientcg.com), CC0: Leaf001 (tree leaves)
 - "blue butterfly" by Erina eka syaharani (Sketchfab), CC BY 4.0 — https://sketchfab.com/3d-models/blue-butterfly-4fe9c2835522458a822b5b784a680de4 (reduced and animated: nf-butterfly.glb)
-- "Satellite dish" by 5pixels (CGTrader), Royalty Free License — https://www.cgtrader.com/free-3d-models/industrial/other/satellite-dish-c695b941-e887-4ef0-81e7-8a786bd87789 (reduced: rd-dish.glb)
-- "Mars Future — Ringed Red Planet" by ADITYA 3D (Sketchfab), CC BY 4.0 — https://sketchfab.com/3d-models/mars-future-ringed-red-planet-82226102b5754882ad76c1fc86ca837f (reduced: rd-mars.glb, atmosphere rebuilt as a shader)
 - Tree models from "Open forest benchmark" by Rytelier — https://github.com/Rytelier/Godot-4-forest-benchmark
 
 MIT License
