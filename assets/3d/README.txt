@@ -8,4 +8,4 @@ To remove: delete the line <script src="/assets/3d/view3d.js..."> in product.htm
 
 3D model: "Hoodie" by ShoyoX on Sketchfab (https://sketchfab.com/3d-models/hoodie-2c674228f1e946b5b8f508f8f818e130),
 licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Simplified and compressed for the web.
-The credit is shown inside the 3D view.
+The credit is on the legal page (legal.html, section 7 Credits).
