@@ -1,0 +1,29 @@
+Third-party assets used by the OFFGRID 3D view (also credited on /legal.html, section 7)
+
+- "Hoodie" by ShoyoX (Sketchfab), CC BY 4.0 — https://sketchfab.com/3d-models/hoodie-2c674228f1e946b5b8f508f8f818e130
+- Poly Haven (https://polyhaven.com), CC0: Television_01, vintage_video_camera, rock_moss_set_01, rock_moss_set_02,
+  fern_02, dry_branches_medium_01, forest_leaves_03, mossy_cobblestone, castle_wall_slates, rusty_metal_02, bark_brown_02
+- ambientCG (https://ambientcg.com), CC0: Leaf001 (tree leaves)
+- Tree models from "Open forest benchmark" by Rytelier — https://github.com/Rytelier/Godot-4-forest-benchmark
+
+MIT License
+
+Copyright (c) 2022 Rytelier
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
