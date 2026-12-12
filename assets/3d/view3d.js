@@ -4,7 +4,7 @@
 (function () {
   "use strict";
   var IDS = { "new-future": 1, "radio-dreams": 1, "static-frequency": 1, "lost-souls": 1 };
-  var V = "1";
+  var V = "2";
   var TXT = {
     fr: { tile: "Voir en 3D", drag: "Glisser pour tourner", load: "Chargement 3D", fail: "La vue 3D n’est pas disponible sur cet appareil.", credit: "Modèle 3D : ShoyoX · CC BY 4.0" },
     en: { tile: "View in 3D", drag: "Drag to rotate", load: "Loading 3D", fail: "The 3D view isn’t available on this device.", credit: "3D model: ShoyoX · CC BY 4.0" },
