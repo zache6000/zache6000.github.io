@@ -6,9 +6,9 @@
   var IDS = { "new-future": 1, "radio-dreams": 1, "static-frequency": 1, "lost-souls": 1 };
   var V = "1";
   var TXT = {
-    fr: { tile: "Voir en 3D", drag: "Glisser pour tourner", load: "Chargement 3D", fail: "La vue 3D n’est pas disponible sur cet appareil.", credit: "Modèle 3D « Hoodie » par ShoyoX · CC BY 4.0" },
-    en: { tile: "View in 3D", drag: "Drag to rotate", load: "Loading 3D", fail: "The 3D view isn’t available on this device.", credit: "3D model “Hoodie” by ShoyoX · CC BY 4.0" },
-    ar: { tile: "عرض ثلاثي الأبعاد", drag: "اسحب للتدوير", load: "جارٍ التحميل", fail: "العرض ثلاثي الأبعاد غير متاح على هذا الجهاز.", credit: "نموذج ثلاثي الأبعاد «Hoodie» من ShoyoX · CC BY 4.0" }
+    fr: { tile: "Voir en 3D", drag: "Glisser pour tourner", load: "Chargement 3D", fail: "La vue 3D n’est pas disponible sur cet appareil.", credit: "Modèle 3D : ShoyoX · CC BY 4.0" },
+    en: { tile: "View in 3D", drag: "Drag to rotate", load: "Loading 3D", fail: "The 3D view isn’t available on this device.", credit: "3D model: ShoyoX · CC BY 4.0" },
+    ar: { tile: "عرض ثلاثي الأبعاد", drag: "اسحب للتدوير", load: "جارٍ التحميل", fail: "العرض ثلاثي الأبعاد غير متاح على هذا الجهاز.", credit: "النموذج: ShoyoX · CC BY 4.0" }
   };
   var CSS = "" +
     ".og3d-row{display:flex;gap:10px;align-items:flex-start}.og3d-row>.thumbs{flex:1 1 auto;min-width:0}" +
@@ -22,7 +22,7 @@
     ".og3d-bg{position:absolute;inset:0}" +
     ".og3d-hint{position:absolute;top:22px;left:0;right:0;text-align:center;font-family:var(--mono,monospace);font-size:11px;letter-spacing:.28em;text-transform:uppercase;pointer-events:none;transition:opacity .6s}" +
     ".og3d-msg{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:30px;text-align:center;font-family:var(--mono,monospace);font-size:12px;letter-spacing:.16em;text-transform:uppercase}" +
-    ".og3d-credit{position:absolute;left:14px;bottom:12px;font-family:var(--mono,monospace);font-size:9px;letter-spacing:.06em;opacity:.55;text-decoration:none;color:inherit}" +
+    ".og3d-credit{position:absolute;left:14px;bottom:12px;font-family:var(--mono,monospace);font-size:8.5px;letter-spacing:.04em;opacity:.45;text-transform:none;text-decoration:none;color:inherit}" +
     ".og3d-credit:hover{opacity:.9;text-decoration:underline}" +
     "[dir=rtl] .og3d-credit{left:auto;right:14px}" +
     ".pdp-main.og3d-on{cursor:default}.pdp-main.og3d-on #img-count{display:none}" +
