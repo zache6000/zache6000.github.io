@@ -30,13 +30,13 @@
     }
   };
 
-  var css = ".bbc{position:fixed;z-index:2147483000;left:16px;bottom:16px;width:min(420px,calc(100% - 32px));padding:20px;border-radius:18px;background:var(--card,#151517);color:var(--text,#f3efe7);border:1px solid var(--line2,rgba(255,255,255,.16));box-shadow:0 24px 60px -12px rgba(0,0,0,.55);font:400 14px/1.55 'Inter Tight',IT,system-ui,sans-serif;transform:translateY(20px);opacity:0;transition:transform .45s cubic-bezier(.22,1,.36,1),opacity .45s}" +
+  var css = ".bbc{position:fixed;z-index:2147483000;left:16px;bottom:16px;width:min(420px,calc(100% - 32px));padding:20px;border-radius:18px;background:var(--card,#151517);color:var(--text,#f3efe7);border:1px solid var(--line2,rgba(255,255,255,.16));box-shadow:0 24px 60px -12px rgba(0,0,0,.55);font:400 14px/1.55 'Babora Texte',system-ui,sans-serif;transform:translateY(20px);opacity:0;transition:transform .45s cubic-bezier(.22,1,.36,1),opacity .45s}" +
     ".bbc.on{transform:none;opacity:1}" +
-    ".bbc h2{font:600 17px/1.3 'Inter Tight',IT,system-ui,sans-serif;margin:0 0 6px;letter-spacing:-.01em;color:inherit;text-transform:none}" +
+    ".bbc h2{font:400 21px/1.15 'Babora Titres',Georgia,serif;margin:0 0 8px;letter-spacing:0;color:inherit;text-transform:none}" +
     ".bbc p{margin:0 0 14px;color:var(--soft,#bdb8af)}" +
     ".bbc a{color:inherit;text-decoration:underline;text-underline-offset:2px}" +
     ".bbc .r{display:flex;gap:8px}" +
-    ".bbc button{flex:1;height:44px;border-radius:999px;font:600 14px/1 'Inter Tight',IT,system-ui,sans-serif;cursor:pointer;border:1px solid var(--line2,rgba(255,255,255,.2));background:transparent;color:inherit}" +
+    ".bbc button{flex:1;height:44px;border-radius:999px;font:600 14px/1 'Babora Texte',system-ui,sans-serif;cursor:pointer;border:1px solid var(--line2,rgba(255,255,255,.2));background:transparent;color:inherit}" +
     ".bbc button:hover{background:rgba(127,127,127,.12)}" +
     ".bbc button:focus-visible{outline:2px solid var(--accent,#c9a868);outline-offset:2px}" +
     "@media (prefers-reduced-motion:reduce){.bbc{transition:none}}";

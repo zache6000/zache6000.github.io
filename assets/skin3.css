@@ -1,20 +1,25 @@
 /* Babora 3 : habillage des pages secondaires (Labo, Commander, pages légales). Chaux, encre, cobalt, safran. */
-@font-face{font-family:"Bricolage";src:url(fonts/bricolage-wdth.woff2) format("woff2");font-weight:200 800;font-stretch:75% 100%;font-display:swap}
+@font-face{font-family:"Babora Titres";src:url(fonts/babora-titres.woff2) format("woff2");font-weight:100 900;font-display:swap;ascent-override:94%;descent-override:28%;line-gap-override:0%}
+@font-face{font-family:"Babora Texte";src:url(fonts/babora-texte.woff2) format("woff2");font-weight:300 700;font-display:swap;size-adjust:106%;ascent-override:94%;descent-override:26%;line-gap-override:0%}
 :root,[data-theme=dark],[data-theme=light]{
   --bg:#efeeea;--bg2:#e7e9e3;--card:#fbfbf9;--card2:#eceee8;--paper:#fbfbf9;--line:rgba(10,14,36,.12);--line2:rgba(10,14,36,.22);
   --text:#0b0d18;--ink:#0b0d18;--soft:#555b72;--faint:#5f657c;--accent:#2a3a8c;--accent2:#2a3a8c;--accent-soft:rgba(42,58,140,.1);--cream:#2a3a8c;--green:#0e7a5f;--dark:#0c1022;
   --grad:linear-gradient(120deg,#2a3a8c,#6f7fd0);
-  --sans:"Bricolage",system-ui,sans-serif;--serif:"Bricolage",system-ui,sans-serif;--mono:"Bricolage",system-ui,sans-serif;
+  --sans:"Babora Texte",system-ui,sans-serif;--serif:"Babora Titres",Georgia,serif;--mono:"Babora Texte",system-ui,sans-serif;
   color-scheme:light
 }
 html,body{background:var(--bg);color:var(--text)}
-body,.mono,button,input,textarea,select{font-family:"Bricolage",system-ui,sans-serif!important}
+html{font-synthesis:none}
+body,.mono,button,input,textarea,select{font-family:"Babora Texte",system-ui,sans-serif!important}
 .mono{letter-spacing:0!important;text-transform:none!important;font-size:.9rem}
-.serif{font-style:normal!important;font-weight:700!important;font-stretch:75%}
-h1,h2,.lg h1{font-family:"Bricolage",system-ui,sans-serif!important;font-stretch:75%;font-weight:700!important;letter-spacing:-.015em!important}
-h3{font-stretch:88%}
+.serif{font-family:"Babora Titres",Georgia,serif!important;font-style:normal!important;font-weight:400!important}
+h1,h2,h3,.lg h1,.wordmark{font-family:"Babora Titres",Georgia,serif!important;font-weight:400!important}
+h1,h2,.lg h1{letter-spacing:-.01em!important}
+h3{letter-spacing:0!important}
+.mmenu>a,.summary .big{font-family:"Babora Titres",Georgia,serif;font-weight:400!important;letter-spacing:0!important}
 [data-theme-toggle]{display:none!important}
 ::selection{background:#c9a868;color:#0b0d18}
 :focus-visible{outline-color:#c9a868!important}
 .lg .k,.tbl th,footer h4{text-transform:none!important;letter-spacing:0!important}
-.lg-top .b svg path:last-child,.brand svg path:last-child{fill:#c9a868}
+.lg-top a.b svg,.brand svg{width:auto;height:36px;margin-top:5px;max-width:none}
+@media (max-width:360px){.brand svg{height:28px}}
