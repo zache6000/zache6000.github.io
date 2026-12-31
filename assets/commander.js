@@ -1,7 +1,10 @@
 /* Babora - commander : trois etapes, tout part sur WhatsApp */
 (function () {
   "use strict";
-  var BA = window.BA, C = window.CONFIG || {}, $ = BA.$, $$ = BA.$$, f = $("#form"), q = new URLSearchParams(location.search), etape = 1, ref = "";
+  var BA = window.BA, C = window.CONFIG || {}, $ = BA.$, $$ = BA.$$, f = $("#form"), q = new URLSearchParams(location.search), etape = 1, ref = "", cle = "", lien = "", complet = "", court = "";
+  /* le bon en PDF demande le serveur de Vercel ; ailleurs, la commande part en texte */
+  var AVEC_BON = !/github\.io$/.test(location.hostname);
+  function nouvelleCle() { return btoa(String.fromCharCode.apply(null, crypto.getRandomValues(new Uint8Array(16)))).replace(/\+/g, "-").replace(/\//g, "_").slice(0, 22); }
   var F = { essentiel: { n: "Essentiel", p: 39 }, vitrine: { n: "Vitrine", p: 79 }, entretien: { n: "Entretien", p: 9, m: 1 }, "sur-mesure": { n: "Sur mesure", p: null } };
   var ACT = { cafe: "Café ou restaurant", salon: "Beauté, bien-être", boutique: "Boutique", cabinet: "Cabinet", cours: "École, cours" };
   if (F[q.get("formule")]) f.elements.formule.value = q.get("formule");
@@ -41,10 +44,30 @@
     var L = [["Référence", ref], ["Formule", x.n], ["Prix", x.p ? BA.eur(x.p) + (x.m ? " par mois" : "") : "Sur devis"], ["Nom", v("nom")], ["Commerce", v("commerce") + ", " + v("ville")], ["Activité", f.elements.activite.value], ["Démarrage", s.value]];
     if (v("details")) L.push(["Projet", v("details")]); if (a) L.push([x.m ? "À payer pour démarrer" : "Acompte (50 %)", BA.eur(a)]);
     var dl = $("#recap"); dl.textContent = ""; L.forEach(function (l) { var r = document.createElement("div"), t = document.createElement("dt"), b = document.createElement("dd"); t.textContent = l[0]; b.textContent = l[1]; r.append(t, b); dl.append(r); });
-    $("#part").href = BA.wa("Bonjour Babora, je souhaite commander un site.\n\n" + L.map(function (l) { return l[0] + " : " + l[1]; }).join("\n"));
+    cle = cle || nouvelleCle(); lien = location.origin + "/bon/" + ref + "-" + cle + ".pdf";
+    var salut = "Bonjour Babora, je souhaite commander un site.\n\n";
+    complet = salut + L.map(function (l) { return l[0] + " : " + l[1]; }).join("\n");
+    court = salut + ["Référence : " + ref, "Formule : " + x.n + (x.p ? ", " + BA.eur(x.p) + (x.m ? " par mois" : "") : ", sur devis"), "Commerce : " + v("commerce") + ", " + v("ville"), "Nom : " + v("nom"), "", "Mon bon de commande (PDF) :", lien].join("\n");
+    $("#part").href = BA.wa(AVEC_BON ? court : complet);
     var P = C.paiement || {}, u = P[f.elements.formule.value] || P.libre, p = $("#paye"); p.hidden = !u; if (u) { p.href = u; p.textContent = a ? "Payer " + (x.m ? "le premier mois, " : "l’acompte, ") + BA.eur(a) : "Payer un montant convenu"; }
   }
-  $("#part").addEventListener("click", function () { setTimeout(function () { f.hidden = true; $(".pas3").hidden = true; $("#ref").textContent = ref; $("#fini").hidden = false; $("#fini h2").focus(); }, 500); });
+  var envoi = null;
+  function enregistre() {
+    var e = f.elements, v = function (k) { return e[k].value.trim(); };
+    return fetch("/api/bon", { method: "POST", keepalive: true, headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ref: ref, cle: cle, formule: e.formule.value, commerce: v("commerce"), nom: v("nom"), ville: v("ville"), activite: e.activite.value, debut: s.value, details: v("details"), accord: e.c_rgpd.checked, piege: v("site_web") }) }).then(function (r) { return r.ok; }, function () { return false; });
+  }
+  function merci(bon) {
+    f.hidden = true; $(".pas3").hidden = true; $("#ref").textContent = ref; $("#fini").hidden = false; $("#fini h2").focus();
+    $("#bon-pret").hidden = !bon; $("#rouvre").href = BA.wa(bon ? court : complet);
+    $("#bon-non").hidden = bon || !AVEC_BON; if (!bon) return;
+    $("#bon-voir").href = lien;
+    /* sur telephone : le fichier lui-meme, a garder ou a partager */
+    if (navigator.canShare) fetch(lien).then(function (r) { return r.ok ? r.blob() : Promise.reject(); }).then(function (b) {
+      var x = new File([b], "Babora-" + ref + ".pdf", { type: "application/pdf" }), p = $("#bon-part"); if (!navigator.canShare({ files: [x] })) return;
+      p.hidden = false; p.onclick = function () { navigator.share({ files: [x], title: x.name }).catch(function () { }); };
+    }).catch(function () { });
+  }
+  $("#part").addEventListener("click", function (e) { if (envoi) { e.preventDefault(); return; } envoi = AVEC_BON ? enregistre() : Promise.resolve(false); envoi.then(merci); });
   f.addEventListener("click", function (e) { if (e.target.closest("[data-suite]")) { if (etape === 2) { if (!valide()) return; recap(); } va(etape + 1); } else if (e.target.closest("[data-retour]")) va(etape - 1); });
   f.addEventListener("submit", function (e) { e.preventDefault(); if (etape < 3) { var b = $(".volet:not([hidden]) [data-suite]"); if (b) b.click(); } });
 

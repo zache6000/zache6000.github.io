@@ -64,3 +64,11 @@
 .apercu .note{margin-top:14px}
 @media (max-width:940px){.cmd-p{padding-top:92px}.cmd-p .large{grid-template-columns:1fr}.apercu{position:static}.apercu .vue{aspect-ratio:1/.8}}
 @media (max-width:560px){.deux{grid-template-columns:1fr}.formules label>span{padding:16px 18px 17px}.formules em{font-size:25px}.formules b{font-size:25px}.recap div{grid-template-columns:1fr}.suite .btn{flex:1}}
+
+/* le bon de commande, apres l'envoi */
+.fini a:not(.btn){font-weight:600;text-underline-offset:4px}
+.bon-pret{margin:28px 0;padding:26px 28px 28px;border-radius:28px 28px 3px 3px;background:var(--blanc);box-shadow:inset 0 0 0 1px var(--trait)}
+.bon-pret[hidden],.actions .btn[hidden]{display:none}
+.bon-pret p{margin-top:6px}
+.bon-pret .actions{margin-top:20px;gap:12px}
+@media (max-width:560px){.bon-pret{padding:20px 18px}.bon-pret .btn{width:100%}.fini h2{font-size:42px}}

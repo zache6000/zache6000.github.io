@@ -1,0 +1,7 @@
+{
+  "name": "babora",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "dependencies": { "@react-pdf/renderer": "^4.9.2", "@vercel/blob": "^3.0.1", "react": "^19.0.0" }
+}
