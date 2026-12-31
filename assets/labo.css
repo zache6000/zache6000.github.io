@@ -1,0 +1,53 @@
+/* Babora - le Labo : habillage. Les demos elles-memes sont dans demos.css */
+:root{--bg:#f1f1ee;--bg2:#e4e5e1;--card:#fbfbf9;--card2:#eceee9;--paper:#fbfbf9;--line:rgba(26,29,25,.12);--line2:rgba(26,29,25,.24);--text:#1a1d19;--ink:#1a1d19;--soft:#4a4f49;--faint:#5b6059;--accent:#23463a;--accent2:#23463a;--accent-soft:rgba(35,70,58,.1);--cream:#ffc46b;--green:#256a4b;--dark:#15170f;--grad:linear-gradient(120deg,#23463a,#5d8a74);--ease:cubic-bezier(.22,1,.36,1);--r:22px;--sans:var(--texte);--serif:var(--titres);--mono:var(--texte)}
+.labo-h{padding:150px 0 30px}
+.labo-h h1{font-size:clamp(64px,11vw,180px);line-height:.92}
+.labo-h p{max-width:35em;margin-top:22px;font-size:20px}
+.lab-tools{display:flex;justify-content:space-between;align-items:center;gap:20px;margin-top:40px}
+.filters{display:flex;flex-wrap:wrap;gap:8px}
+.filters .pill{display:none}
+.filters button{min-height:46px;padding:9px 18px 10px;border:0;border-radius:var(--cintre);background:var(--blanc);box-shadow:inset 0 0 0 1.5px var(--trait);font-weight:500}
+.filters button:hover{box-shadow:inset 0 0 0 1.5px var(--encre-2)}
+.filters button.on{background:var(--encre);color:#fff;box-shadow:none}
+.count{color:var(--encre-2);white-space:nowrap}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);grid-auto-flow:dense;gap:clamp(12px,1.300vw,20px);padding-bottom:110px}
+.demo{display:flex;flex-direction:column;background:var(--blanc);border-radius:30px 30px 3px 3px;overflow:hidden;min-width:0;box-shadow:inset 0 0 0 1px var(--line)}
+.demo.w2{grid-column:span 2}
+.demo.hidden{display:none}
+.stagebox{position:relative;height:310px;display:grid;place-items:center;overflow:hidden;background:var(--chaux-2);margin:1px 1px 0;border-radius:29px 29px 0 0;font-size:17px;line-height:1.5}
+.demo .info{padding:18px 20px 20px;display:flex;justify-content:space-between;align-items:center;gap:14px}
+.demo .info h3{font-size:24px}
+.demo .info p{color:var(--soft);font-size:16px;line-height:1.35;margin-top:2px}
+.demo .add{flex:none;width:46px;height:50px;border:0;border-radius:23px 23px 3px 3px;background:var(--chaux-2);font-size:24px;line-height:1;transition:background-color .2s,color .2s}
+.demo .add:hover{background:#d3d6cf}
+.demo .add.on{background:var(--lampe);color:#221a0c}
+.cart{position:fixed;left:50%;bottom:22px;z-index:50;transform:translate(-50%,160%);visibility:hidden;display:flex;align-items:center;gap:16px;padding:9px 9px 9px 22px;border-radius:20px 20px 4px 4px;background:var(--nuit);color:#f3f2ea;box-shadow:0 20px 44px -14px rgba(0,0,0,.55);transition:transform .45s var(--ease),visibility 0s .45s;white-space:nowrap}
+.cart.show{transform:translate(-50%,0);visibility:visible;transition:transform .45s var(--ease)}
+.cart>button{background:none;border:0;text-decoration:underline;text-underline-offset:4px;padding:10px 4px}
+.cart .btn{min-height:48px;padding:9px 20px}
+.idee{padding:90px 0 110px;background:var(--chaux-2)}
+.idee .large{display:grid;grid-template-columns:1.2fr 1fr;gap:24px 80px;align-items:end}
+.idee p{max-width:30em}
+@media (max-width:1000px){.grid{grid-template-columns:1fr 1fr}.idee .large{grid-template-columns:1fr}}
+@media (max-width:640px){.labo-h{padding-top:110px}.grid{grid-template-columns:1fr}.demo.w2{grid-column:auto}.filters{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-right:calc(-1*var(--marge));padding:2px var(--marge) 2px 2px}.filters button{flex:none}.count{display:none}.cart{left:12px;right:12px;transform:translateY(160%);justify-content:space-between}.cart.show{transform:none}.cart>button{display:none}}
+/* pieces communes utilisees dans les demos */
+.stagebox .mono,.cart .mono{font-variant-numeric:tabular-nums}
+.stagebox button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.stagebox .btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:50px;height:auto;padding:0 24px;border-radius:var(--cintre);font-weight:600;font-size:17px;background:var(--encre);color:#fff;transition:background-color .2s,transform .4s var(--ease)}
+.stagebox .btn:hover{background:#33382f}
+.stagebox .btn.ghost{background:transparent;color:var(--encre);box-shadow:inset 0 0 0 1.5px var(--line2)}
+.stagebox .btn.acc{background:var(--volet)}.stagebox .btn.acc:hover{background:var(--volet-2)}
+.stagebox .btn.sm{min-height:42px;padding:0 17px;font-size:16px}
+.stagebox .ib,.lightbox .ib{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line2);background:var(--card)}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--green);animation:pulse 2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(47,125,91,.5)}70%,100%{box-shadow:0 0 0 10px rgba(47,125,91,0)}}
+.marq{border-block:1px solid var(--line);overflow:hidden;padding:26px 0;white-space:nowrap;position:relative}
+.marq .track{display:inline-flex;gap:44px;font-family:var(--titres);will-change:transform}
+.marq .track span{display:inline-flex;align-items:center;gap:44px}
+.marq .track span::after{content:"";width:13px;height:18px;border-radius:7px 7px 1px 1px;background:var(--accent)}
+.toasts{position:fixed;left:50%;bottom:92px;transform:translateX(-50%);z-index:90;display:grid;gap:8px;justify-items:center;pointer-events:none}
+.toast{background:var(--encre);color:#fff;font-weight:600;padding:12px 20px 13px;border-radius:var(--cintre);animation:tin .35s var(--ease)}
+.toast.out{opacity:0;transition:opacity .35s}
+@keyframes tin{from{opacity:0;transform:translateY(16px)}}
+.confetti{position:fixed;inset:0;width:100%;height:100%;z-index:95;pointer-events:none}
+.kinetic{font-size:inherit!important}

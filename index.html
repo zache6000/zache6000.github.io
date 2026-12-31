@@ -2,226 +2,195 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>Babora, studio web au Maroc</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Babora, le site de votre commerce</title>
 <meta name="description" content="Babora dessine le site de votre commerce : sur mesure, rapide sur téléphone, à prix fixe dès 39 €. Tout se fait par message, sans appel.">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="Babora">
+<meta property="og:locale" content="fr_MA">
 <meta property="og:url" content="https://babora.vercel.app/">
-<meta property="og:title" content="Babora, studio web au Maroc">
-<meta property="og:description" content="Votre commerce mérite une belle porte d'entrée. Sites sur mesure, prix fixes, tout par WhatsApp.">
-<meta property="og:image" content="https://babora.vercel.app/brand/og.png">
+<meta property="og:title" content="Babora, le site de votre commerce">
+<meta property="og:description" content="Babora dessine le site de votre commerce : sur mesure, rapide sur téléphone, à prix fixe dès 39 €. Tout se fait par message, sans appel.">
+<meta property="og:image" content="https://babora.vercel.app/brand/partage.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#0c1022">
-<link rel="icon" type="image/svg+xml" href="brand/mark.svg">
-<link rel="apple-touch-icon" href="brand/icon-512.png">
+<link rel="canonical" href="https://babora.vercel.app/">
+<meta name="theme-color" content="#f1f1ee">
+<link rel="icon" type="image/svg+xml" href="brand/icone.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="brand/icone-32.png">
+<link rel="apple-touch-icon" href="brand/icone-180.png">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="preload" href="assets/fonts/babora-titres.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="img/porte.webp" as="image" fetchpriority="high">
-<link rel="stylesheet" href="assets/b3.css">
+<link rel="preload" href="assets/fonts/babora-texte.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/base.css">
+<link rel="stylesheet" href="assets/accueil.css">
 <script>document.documentElement.classList.add("js")</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"Babora","url":"https://babora.vercel.app/","description":"Studio de création de sites web au Maroc","areaServed":"MA","priceRange":"39 - 249 EUR","availableLanguage":["fr","ar"]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"Babora","url":"https://babora.vercel.app/","description":"Studio de création de sites web pour les commerces au Maroc","areaServed":"MA","priceRange":"39 - 249 EUR","availableLanguage":["fr","ar"]}</script>
 </head>
+
 <body>
-<a class="skip" href="#projets">Aller au contenu</a>
-
-<header class="nav" id="nav"><div class="wrap">
-  <a class="logo" href="#top" aria-label="Babora, haut de page"><svg class="mot-b" viewBox="0 0 2726 950" aria-hidden="true"><path fill="currentColor" d="M492 452Q492 503 475 560Q458 617 434 649Q415 676 365 702Q315 727 281 727Q236 727 164 710Q92 694 57 675L54 81L16 89L6 60L191 4L205 28L201 357L295 247Q353 247 398 274Q442 300 467 346Q492 393 492 452ZM200 608H344V444C344 394 314 366 272 366C230 366 200 394 200 444V608ZM930 660 783 729Q756 710 746 677Q710 699 674 713Q637 727 610 727Q569 727 543 698Q517 669 517 624Q517 604 522 580Q526 557 533 543L745 509L747 480Q749 435 728 410Q707 384 660 384Q639 384 616 388Q593 393 577 400L561 434L534 424L580 280Q657 247 726 247Q797 247 842 284Q887 322 887 402L886 422L876 557L874 593Q874 611 877 622Q880 632 887 643L918 631L930 660ZM740 643 739 622 740 600 743 543 666 561Q662 574 662 596Q662 626 674 640Q686 655 703 655Q719 655 740 643ZM1418 452Q1418 503 1401 560Q1384 617 1360 649Q1341 676 1291 702Q1241 727 1207 727Q1162 727 1090 710Q1018 694 983 675L980 81L942 89L932 60L1117 4L1131 28L1127 357L1221 247Q1279 247 1324 274Q1368 300 1393 346Q1418 393 1418 452ZM1126 608H1270V444C1270 394 1240 366 1198 366C1156 366 1126 394 1126 444V608ZM1905 474Q1905 521 1888 571Q1872 621 1840 659Q1808 690 1766 708Q1723 727 1676 727Q1576 727 1515 668Q1454 609 1454 500Q1454 454 1471 404Q1488 354 1520 316Q1552 285 1594 266Q1637 247 1683 247Q1783 247 1844 306Q1905 365 1905 474ZM1746 650Q1753 620 1757 583Q1761 546 1761 522Q1761 426 1724 380Q1686 333 1614 324Q1607 355 1602 392Q1598 429 1598 452Q1598 547 1636 594Q1673 641 1746 650ZM2128 399 2124 680 2213 683V712H1946V683L1983 680L1980 322L1942 331L1932 301L2090 252L2124 359Q2157 292 2196 255Q2218 247 2249 247Q2291 247 2328 262L2296 392Q2267 386 2222 381Q2177 376 2148 374L2128 399ZM2724 660 2577 729Q2550 710 2540 677Q2504 699 2468 713Q2431 727 2404 727Q2363 727 2337 698Q2311 669 2311 624Q2311 604 2316 580Q2320 557 2327 543L2539 509L2541 480Q2543 435 2522 410Q2501 384 2454 384Q2433 384 2410 388Q2387 393 2371 400L2355 434L2328 424L2374 280Q2451 247 2520 247Q2591 247 2636 284Q2681 322 2681 402L2680 422L2670 557L2668 593Q2668 611 2671 622Q2674 632 2681 643L2712 631L2724 660ZM2534 643 2533 622 2534 600 2537 543 2460 561Q2456 574 2456 596Q2456 626 2468 640Q2480 655 2497 655Q2513 655 2534 643Z"/><path fill="#c9a868" d="M263 754 362 834 279 949 180 868 263 754ZM1189 754 1288 834 1205 949 1106 868 1189 754Z"/></svg></a>
+<a class="saut" href="#contenu">Aller au contenu</a>
+<header class="tete" id="tete"><div class="in">
+  <a class="logo" href="#haut" aria-label="Babora, accueil"><svg viewBox="0 -164 498.96 164" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M0 0L0 -164L20 -164L20 -106L37 -106A37 37 0 0 1 74 -69L74 0ZM87 0L87 -69A37 37 0 0 1 124 -106L161 -106L161 0ZM174 0L174 -164L194 -164L194 -106L211 -106A37 37 0 0 1 248 -69L248 0ZM261 0L261 -71A35 35 0 0 1 296 -106A35 35 0 0 1 331 -71L331 0ZM344 0L344 -106L381 -106A37 37 0 0 1 416.9 -77.95L405.26 -75.05A25 25 0 0 0 381 -94A17 25 0 0 0 364 -69L364 0ZM424.96 0L424.96 -69A37 37 0 0 1 461.96 -106L498.96 -106L498.96 0ZM20 -10L20 -73A21 21 0 0 1 41 -94A21 21 0 0 1 62 -73L62 -10ZM99 -10L99 -73A21 21 0 0 1 120 -94A21 21 0 0 1 141 -73L141 -10ZM194 -10L194 -73A21 21 0 0 1 215 -94A21 21 0 0 1 236 -73L236 -10ZM273 -10L273 -71A23 23 0 0 1 296 -94A23 23 0 0 1 319 -71L319 -10ZM436.96 -10L436.96 -73A21 21 0 0 1 457.96 -94A21 21 0 0 1 478.96 -73L478.96 -10Z"/><path class="portes" d="M20 -10L20 -73A21 21 0 0 1 41 -94A21 21 0 0 1 62 -73L62 -10ZM99 -10L99 -73A21 21 0 0 1 120 -94A21 21 0 0 1 141 -73L141 -10ZM194 -10L194 -73A21 21 0 0 1 215 -94A21 21 0 0 1 236 -73L236 -10ZM273 -10L273 -71A23 23 0 0 1 296 -94A23 23 0 0 1 319 -71L319 -10ZM436.96 -10L436.96 -73A21 21 0 0 1 457.96 -94A21 21 0 0 1 478.96 -73L478.96 -10Z"/></svg></a>
   <nav aria-label="Principal"><a href="#projets">Projets</a><a href="#services">Services</a><a href="#prix">Prix</a><a href="lab.html">Le Labo</a><a href="#questions">Questions</a></nav>
-  <span class="etat" id="etat"><i></i><span>Par message</span></span>
-  <a class="btn safran" href="commander.html">Commander</a>
-  <button class="burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="tiroir"><span></span><span></span></button>
+  <a class="btn cmd" data-commander href="commander.html">Commander</a>
+  <button class="menu-b" id="menu-b" type="button" aria-expanded="false" aria-controls="tiroir">Menu</button>
 </div></header>
-<div class="tiroir" id="tiroir">
+<div class="tiroir nuit" id="tiroir" role="dialog" aria-modal="true" aria-label="Menu">
+  <div class="haut"><span class="logo"><svg viewBox="0 -164 498.96 164" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M0 0L0 -164L20 -164L20 -106L37 -106A37 37 0 0 1 74 -69L74 0ZM87 0L87 -69A37 37 0 0 1 124 -106L161 -106L161 0ZM174 0L174 -164L194 -164L194 -106L211 -106A37 37 0 0 1 248 -69L248 0ZM261 0L261 -71A35 35 0 0 1 296 -106A35 35 0 0 1 331 -71L331 0ZM344 0L344 -106L381 -106A37 37 0 0 1 416.9 -77.95L405.26 -75.05A25 25 0 0 0 381 -94A17 25 0 0 0 364 -69L364 0ZM424.96 0L424.96 -69A37 37 0 0 1 461.96 -106L498.96 -106L498.96 0ZM20 -10L20 -73A21 21 0 0 1 41 -94A21 21 0 0 1 62 -73L62 -10ZM99 -10L99 -73A21 21 0 0 1 120 -94A21 21 0 0 1 141 -73L141 -10ZM194 -10L194 -73A21 21 0 0 1 215 -94A21 21 0 0 1 236 -73L236 -10ZM273 -10L273 -71A23 23 0 0 1 296 -94A23 23 0 0 1 319 -71L319 -10ZM436.96 -10L436.96 -73A21 21 0 0 1 457.96 -94A21 21 0 0 1 478.96 -73L478.96 -10Z"/><path class="portes" d="M20 -10L20 -73A21 21 0 0 1 41 -94A21 21 0 0 1 62 -73L62 -10ZM99 -10L99 -73A21 21 0 0 1 120 -94A21 21 0 0 1 141 -73L141 -10ZM194 -10L194 -73A21 21 0 0 1 215 -94A21 21 0 0 1 236 -73L236 -10ZM273 -10L273 -71A23 23 0 0 1 296 -94A23 23 0 0 1 319 -71L319 -10ZM436.96 -10L436.96 -73A21 21 0 0 1 457.96 -94A21 21 0 0 1 478.96 -73L478.96 -10Z"/></svg></span><button type="button" id="menu-x">Fermer</button></div>
   <a class="g" href="#projets">Projets</a><a class="g" href="#services">Services</a><a class="g" href="#prix">Prix</a><a class="g" href="lab.html">Le Labo</a><a class="g" href="#questions">Questions</a>
-  <a class="btn safran" href="commander.html">Commander un site</a>
-  <a class="btn fil" data-wa href="#" target="_blank" rel="noopener">Écrire sur WhatsApp</a>
+  <div class="bas"><a class="btn lampe" data-commander href="commander.html">Commander mon site</a><a class="btn clair" data-wa href="https://wa.me/212614325435" target="_blank" rel="noopener">Écrire sur WhatsApp</a></div>
 </div>
+<main id="contenu">
 
-<main>
-<div class="hero nuit" id="top"><div class="pin">
-  <div class="copy">
-    <h1><span><b>Votre commerce</b></span><span><b>mérite une belle</b></span><span><b>porte d'entrée.</b></span></h1>
-    <p class="lead">En arabe, <b>bab</b> veut dire porte. Babora dessine celle de votre commerce sur internet : un site sur mesure, rapide sur téléphone, à prix fixe. Tout se fait par message, sans appel.</p>
-    <div class="ctas"><a class="btn safran" href="#prix">Voir les prix</a><a class="btn fil" href="#projets">Voir les projets</a></div>
+<section class="heros" id="haut">
+  <div class="scene" aria-hidden="true"><img id="attente" alt="" decoding="async" fetchpriority="high"><canvas id="rue"></canvas></div>
+  <script>
+(function(){var B=window.BB={},R=Math.PI/180;
+/* minutes entre UTC et Casablanca, quel que soit l'appareil */
+B.ecart=function(d){try{var h=0,m=0;new Intl.DateTimeFormat("en-GB",{timeZone:"Africa/Casablanca",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).formatToParts(d).forEach(function(q){if(q.type=="hour")h=+q.value;if(q.type=="minute")m=+q.value});var e=h*60+m-d.getUTCHours()*60-d.getUTCMinutes();return e>720?e-1440:e<-720?e+1440:e}catch(x){return 0}};
+/* lever et coucher du soleil a Casablanca, en minutes locales */
+B.soleil=function(d){var g=2*Math.PI/365*(Math.floor((d-Date.UTC(d.getUTCFullYear(),0,1))/864e5)+.5),c=Math.cos,s=Math.sin,eq=229.18*(75e-6+.001868*c(g)-.032077*s(g)-.014615*c(2*g)-.040849*s(2*g)),de=.006918-.399912*c(g)+.070257*s(g)-.006758*c(2*g)+907e-6*s(2*g)-.002697*c(3*g)+.00148*s(3*g),la=33.5731*R,a=Math.acos(c(90.833*R)/(c(la)*c(de))-Math.tan(la)*Math.tan(de))/R,m=720+4*7.5898-eq+B.ecart(d);return{lever:m-4*a,coucher:m+4*a}};
+B.minute=function(d){return(d.getUTCHours()*60+d.getUTCMinutes()+d.getUTCSeconds()/60+B.ecart(d)+1440)%1440};
+/* minute -> u (place du soleil, 0 a 1) et h (sa hauteur, negative la nuit) */
+B.lumiere=function(m,l){if(m>=l.lever&&m<=l.coucher){var u=(m-l.lever)/(l.coucher-l.lever),h=Math.max(3,52*Math.pow(Math.sin(Math.PI*u),.9)),b=Math.min(m-l.lever,l.coucher-m)/14;return{u:u,h:b<1?h*Math.max(0,b):h}}var e=m<l.lever?l.lever-m:m-l.coucher;e=Math.min(e,1440-e);return{u:m<l.lever&&m>180?0:1,h:-Math.min(18,e*.21)}};
+/* quelle part de la rue on voit, en metres */
+B.debout=function(W,H){return W<900||W/H<1.12};
+B.vue=function(W,H){var s,w;if(B.debout(W,H)){s=W/(W<560?6.05:W<760?6.9:8.2);w=W/s;return{x:-.42-w/2,z:-1.33+H/s,w:w,h:H/s,s:s}}s=Math.min(Math.max(H/6.85,W/10.6),H/6.5);w=W/s;return{x:3-w,z:H/s-1.3,w:w,h:H/s,s:s}};
+B.cadre=function(p){return p?{d:"p",x0:-3.95,z1:9,w:6.95,h:10}:{d:"g",x0:-7.6,z1:9,w:11,h:10}};
+/* place l'image d'attente ; elle descend 35 cm plus bas que les couches */
+B.pose=function(im,W,H){var v=B.vue(W,H),c=B.cadre(B.debout(W,H)),t=im.style;t.width=c.w*v.s+"px";t.height=(c.h+.35)*v.s+"px";t.left=(c.x0-v.x)*v.s+"px";t.top=(v.z-c.z1)*v.s+"px";return c};
+B.image=function(e){return e.h<-8?"nuit":e.h<.5?"brune":e.u<.33?"matin":e.u<.67?"midi":"soir"};
+var S=document.getElementById("haut"),I=document.getElementById("attente"),d=new Date,q=new URLSearchParams(location.search),e=B.lumiere(q.has("h")?+q.get("h")*60:B.minute(d),B.soleil(d));B.etat=e;S.classList.toggle("nuit",e.h<1.2);if(e.h<1.2)document.documentElement.classList.add("tete-nuit");
+var c=B.pose(I,S.clientWidth,S.clientHeight);I.src="assets/scene/"+c.d+"/"+B.image(e)+".webp"})();
+</script>
+  <noscript><style>.heros .scene{background:#f1f1ee url(assets/scene/g/midi.webp) right bottom/auto 100% no-repeat}#attente,.heure,.nommer{display:none!important}</style></noscript>
+  <div class="dire">
+    <h1>Votre vitrine, ouverte jour et&nbsp;nuit.</h1>
+    <p class="chapo">Un site sur mesure pour votre commerce, rapide sur téléphone, à prix fixe dès 39&nbsp;€. Tout se fait par message.</p>
+    <form class="nommer" id="nommer" autocomplete="off">
+      <label for="nom">Écrivez le nom de votre commerce</label>
+      <div class="saisie"><input id="nom" name="nom" type="text" maxlength="28" placeholder="Café Atlas" enterkeyhint="done" spellcheck="false"><button class="btn" type="submit">Voir le site</button></div>
+      <fieldset class="teintes"><legend>Couleur<span class="vh"> de la devanture</span></legend><label title="Vert volet"><input type="radio" name="t1" value="#3b5a4c" checked data-teinte><span style="--t:#3b5a4c"></span><span class="vh">Vert volet</span></label><label title="Bleu port"><input type="radio" name="t1" value="#2f5570" data-teinte><span style="--t:#2f5570"></span><span class="vh">Bleu port</span></label><label title="Terre rouge"><input type="radio" name="t1" value="#9a4a2c" data-teinte><span style="--t:#9a4a2c"></span><span class="vh">Terre rouge</span></label><label title="Safran"><input type="radio" name="t1" value="#96651a" data-teinte><span style="--t:#96651a"></span><span class="vh">Safran</span></label><label title="Noir encre"><input type="radio" name="t1" value="#2b2c28" data-teinte><span style="--t:#2b2c28"></span><span class="vh">Noir encre</span></label></fieldset>
+    </form>
   </div>
-  <div class="ring" aria-hidden="true"></div>
-  <div class="door" aria-hidden="true">
-    <div class="reel"><img src="img/porte.webp" alt="" width="640" height="4587"></div>
-    <div class="seuil">Faites défiler pour entrer</div>
-    <div class="jour"></div>
+  <div class="heure" id="heure">
+    <label for="curseur"><span id="hl">Casablanca</span></label>
+    <input id="curseur" type="range" min="300" max="1439" step="1" value="720" aria-describedby="hl">
+    <button type="button" id="maintenant" hidden>Maintenant</button>
+    <button type="button" class="film-b" id="film-b"><span class="mini-film"><img src="assets/img/film-mini.webp" width="112" height="63" alt="" loading="lazy" decoding="async"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 4.500v15l12.500-7.500z"/></svg></span><span>Voir le film<small>36 secondes</small></span></button>
   </div>
-</div></div>
+</section>
 
-<section id="film" style="padding:clamp(56px,7vw,96px) 0 0"><div class="wrap">
-  <div class="cine"><video id="lefilm" src="film.mp4" poster="img/film-poster.jpg" muted loop playsinline preload="metadata" aria-label="Film de présentation de Babora, 32 secondes, sans paroles"></video>
-  <button class="btn safran" id="filmson" hidden>Lire</button></div>
+<section class="essayer" id="essayer"><div class="large">
+  <div class="reglages">
+    <h2>Derrière la vitre, votre&nbsp;site.</h2>
+    <p>Voici à quoi il pourrait ressembler. Changez de métier, de langue ou de couleur, puis faites défiler dans le téléphone.</p>
+    <fieldset class="choix"><legend>Votre métier</legend><label><input type="radio" name="metier" value="cafe" checked><span>Café</span></label><label><input type="radio" name="metier" value="salon"><span>Salon</span></label><label><input type="radio" name="metier" value="boutique"><span>Boutique</span></label><label><input type="radio" name="metier" value="cabinet"><span>Cabinet</span></label><label><input type="radio" name="metier" value="cours"><span>Cours</span></label></fieldset>
+    <fieldset class="choix"><legend>Langue du site</legend><label><input type="radio" name="langue" value="fr" checked><span>Français</span></label><label><input type="radio" name="langue" value="ar"><span lang="ar">العربية</span></label></fieldset>
+    <fieldset class="teintes"><legend>Couleur<span class="vh"> de la devanture</span></legend><label title="Vert volet"><input type="radio" name="t2" value="#3b5a4c" checked data-teinte><span style="--t:#3b5a4c"></span><span class="vh">Vert volet</span></label><label title="Bleu port"><input type="radio" name="t2" value="#2f5570" data-teinte><span style="--t:#2f5570"></span><span class="vh">Bleu port</span></label><label title="Terre rouge"><input type="radio" name="t2" value="#9a4a2c" data-teinte><span style="--t:#9a4a2c"></span><span class="vh">Terre rouge</span></label><label title="Safran"><input type="radio" name="t2" value="#96651a" data-teinte><span style="--t:#96651a"></span><span class="vh">Safran</span></label><label title="Noir encre"><input type="radio" name="t2" value="#2b2c28" data-teinte><span style="--t:#2b2c28"></span><span class="vh">Noir encre</span></label></fieldset>
+    <div class="actions"><a class="btn" id="envoyer" href="https://wa.me/212614325435" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.200Zm4.500-6.100c-.2-.1-1.500-.7-1.700-.8s-.4-.1-.6.100-.7.800-.8 1-.3.200-.5.100a6.700 6.700 0 0 1-3.300-2.900c-.3-.4.300-.4.700-1.300a.5.500 0 0 0 0-.4l-.8-1.800c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.300 2.900 2.900 0 0 0-.9 2.200 5 5 0 0 0 1.100 2.700 11.500 11.500 0 0 0 4.400 3.900c1.600.7 2.300.8 3.100.600a2.600 2.600 0 0 0 1.700-1.200 2.100 2.100 0 0 0 .2-1.200c-.1-.1-.3-.2-.8-.400Z"/></svg>Envoyer cette idée</a><button type="button" class="lien" id="copier">Copier le lien de ma vitrine</button></div>
+    <p class="note">Textes et prix d’exemple. Les vôtres prendront leur place.</p>
+  </div>
+  <div class="devant">
+    <div class="fenetre" aria-hidden="true"><div class="ecran"><div class="mini grand" id="mini-g"></div></div></div>
+    <div class="tel"><div class="ecran" tabindex="0" role="region" aria-label="Exemple de site sur téléphone, à faire défiler"><div class="mini" id="mini-p"></div></div></div>
+  </div>
 </div></section>
 
-<section id="projets"><div class="wrap">
-  <div class="tete"><h2>Des sites à essayer, pas des images.</h2><p>Chaque projet s'ouvre ici, en vrai. Faites-le défiler comme sur un ordinateur, une tablette ou un téléphone.</p></div>
-  <div class="projets">
-    <a class="pj une" href="https://belkhatir-maths.vercel.app" target="_blank" rel="noopener">
-      <div class="vue"><img src="img/belkhatir.jpg" alt="Page d'accueil de la plateforme Belkhatir Maths" width="1280" height="903"><span class="ouvrir">Ouvrir le site</span></div>
-      <div><span class="genre"><b>Client</b>Éducation, Casablanca</span>
-        <h3>Belkhatir Maths</h3>
-        <p>La plateforme privée d'un professeur de mathématiques : ses élèves y trouvent les séries, les corrections et les examens, et lui gère tout depuis son espace.</p>
-        <ul><li>Accès par code et QR code</li><li>Documents protégés</li><li>Tableau blanc intégré</li><li>Applications Windows et Android</li></ul>
-      </div>
-    </a>
-    <a class="pj" href="https://etal-apercu-0pr37e.vercel.app" data-url="https://etal-apercu-0pr37e.vercel.app" data-title="Etal Deco">
-      <div class="vue"><img src="img/etaldeco.jpg" alt="Proposition de site pour Etal Deco" loading="lazy" width="1200" height="6000"><span class="ouvrir">Essayer</span></div>
-      <div><span class="genre"><b class="c">Proposition</b>Industrie</span><h3>Etal Deco</h3><p>Une refonte proposée à un spécialiste du rayonnage industriel : six langues, dont l'arabe, et le devis par WhatsApp.</p></div>
-    </a>
-    <a class="pj" href="p/arena/" data-url="p/arena/" data-title="Arena 212">
-      <div class="vue"><img src="img/arena-long.jpg" alt="Concept de plateforme pour une salle gaming" loading="lazy" width="900" height="3600"><span class="ouvrir">Essayer</span></div>
-      <div><span class="genre"><b class="c">Concept</b>Loisirs</span><h3>Arena 212</h3><p>Une salle gaming avec le plan des postes en direct, la réservation en ligne, les tournois et la carte membre.</p></div>
-    </a>
-    <a class="pj" href="p/massira/" data-url="p/massira/" data-title="Massira">
-      <div class="vue"><img src="img/massira.jpg" alt="Concept de site sur la Marche Verte" loading="lazy" width="1200" height="5062"><span class="ouvrir">Essayer</span></div>
-      <div><span class="genre"><b class="c">Concept</b>Culture</span><h3>Massira</h3><p>La Marche Verte racontée étape par étape : chronologie, tracé qui se dessine au défilement et quiz.</p></div>
-    </a>
-  </div>
-  <div class="labo">
-    <div><h2>Le Labo</h2><p>45 animations et widgets à essayer. Gardez ceux qui vous plaisent, ils iront sur votre site.</p></div>
-    <a class="btn safran" href="lab.html">Ouvrir le Labo</a>
-  </div>
+<section class="projets sombre" id="projets">
+  <div class="mur-nuit"><div class="large"><h2>Entrez, c’est ouvert.</h2><p>Chaque devanture de la rue mène à un vrai site. Avancez dans la rue, puis poussez une porte.</p></div></div>
+  <div class="rue" id="defile" tabindex="0" role="region" aria-label="La rue des projets, à faire défiler"><ul>
+
+    <li class="porte" id="p-kenzi"><a class="facade" href="https://maisonkenzi.vercel.app/fr" target="_blank" rel="noopener" data-titre="Maison Kenzi"><img src="assets/img/rue-kenzi.webp" width="1320" height="1200" loading="lazy" decoding="async" alt="Devanture Maison Kenzi le soir, son site affiché dans la vitrine"></a>
+      <div class="legende"><h3>Maison Kenzi</h3><p class="secteur">Client, chocolaterie, Casablanca</p><p>Des chocolats en 3D que l’on tourne du doigt, une boîte à composer pièce par pièce et la commande qui part sur WhatsApp. En quatre langues, avec un espace pour la propriétaire.</p><a class="btn clair" href="https://maisonkenzi.vercel.app/fr" target="_blank" rel="noopener" data-titre="Maison Kenzi">Ouvrir le site<span class="vh"> : Maison Kenzi</span></a></div></li>
+
+    <li class="porte" id="p-belkhatir"><a class="facade" href="https://belkhatir-maths.vercel.app/" target="_blank" rel="noopener" data-titre="Belkhatir Maths"><img src="assets/img/rue-belkhatir.webp" width="1320" height="1200" loading="lazy" decoding="async" alt="Devanture Belkhatir Maths le soir, son site affiché dans la vitrine"></a>
+      <div class="legende"><h3>Belkhatir Maths</h3><p class="secteur">Client, éducation, Casablanca</p><p>La plateforme privée d’un professeur : séries, corrections et examens. Chaque élève entre avec son code, les documents sont protégés.</p><a class="btn clair" href="https://belkhatir-maths.vercel.app/" target="_blank" rel="noopener" data-titre="Belkhatir Maths">Ouvrir le site<span class="vh"> : Belkhatir Maths</span></a></div></li>
+
+    <li class="porte" id="p-offgrid"><a class="facade" href="https://offgrid-streetwear.vercel.app/" data-url="https://offgrid-streetwear.vercel.app/" data-titre="OFFGRID"><img src="assets/img/rue-offgrid.webp" width="1320" height="1200" loading="lazy" decoding="async" alt="Devanture OFFGRID le soir, son site affiché dans la vitrine"></a>
+      <div class="legende"><h3>OFFGRID</h3><p class="secteur">Client, streetwear, Casablanca</p><p>La boutique d’une marque de vêtements : catalogue, panier, paiement à la livraison et suivi des commandes depuis un téléphone.</p><a class="btn clair" href="https://offgrid-streetwear.vercel.app/" data-url="https://offgrid-streetwear.vercel.app/" data-titre="OFFGRID">Essayer ici<span class="vh"> : OFFGRID</span></a></div></li>
+
+    <li class="porte" id="p-etal"><a class="facade" href="https://etal-apercu-0pr37e.vercel.app/" data-url="https://etal-apercu-0pr37e.vercel.app/" data-titre="Etal Deco"><img src="assets/img/rue-etal.webp" width="1320" height="1200" loading="lazy" decoding="async" alt="Devanture Etal Deco le soir, son site affiché dans la vitrine"></a>
+      <div class="legende"><h3>Etal Deco</h3><p class="secteur">Proposition, rayonnage industriel</p><p>Une refonte proposée à un spécialiste du rayonnage et des quais : un entrepôt en 3D à parcourir et le devis par WhatsApp.</p><a class="btn clair" href="https://etal-apercu-0pr37e.vercel.app/" data-url="https://etal-apercu-0pr37e.vercel.app/" data-titre="Etal Deco">Essayer ici<span class="vh"> : Etal Deco</span></a></div></li>
+
+    <li class="porte" id="p-arena"><a class="facade" href="p/arena/" data-url="p/arena/" data-titre="Arena 212"><img src="assets/img/rue-arena.webp" width="1320" height="1200" loading="lazy" decoding="async" alt="Devanture Arena 212 le soir, son site affiché dans la vitrine"></a>
+      <div class="legende"><h3>Arena 212</h3><p class="secteur">Concept, salle de jeux</p><p>Une salle imaginaire : plan des postes en direct, réservation en ligne, tournois et carte membre.</p><a class="btn clair" href="p/arena/" data-url="p/arena/" data-titre="Arena 212">Essayer ici<span class="vh"> : Arena 212</span></a></div></li>
+
+    <li class="porte libre" id="p-libre"><a class="facade" data-commander href="commander.html"><img src="assets/img/rue-libre.webp" width="1320" height="1200" loading="lazy" decoding="async" alt="Une devanture libre, vitre blanchie, le soir"><span class="enseigne-libre" aria-hidden="true" data-nom>Votre nom ici</span></a>
+      <div class="legende"><h3>Place libre</h3><p class="secteur"><span data-libres>2</span> sur <span data-parmois>3</span> en <span data-mois>janvier</span></p><p>Peu de projets à la fois, pour que chaque site soit soigné et que chaque message reçoive une vraie réponse.</p><a class="btn lampe" data-commander href="commander.html">Prendre la place</a></div></li>
+  </ul></div>
+  <div class="large pas"><button type="button" id="reculer" aria-label="Devanture précédente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2"/></svg></button><button type="button" id="avancer" aria-label="Devanture suivante"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2"/></svg></button></div>
+</section>
+
+<section class="services" id="services">
+  <div class="large tet"><h2>Ce que votre site peut&nbsp;faire.</h2><p>D’une page simple à la plateforme complète. Chaque site est dessiné pour votre activité, à partir de zéro.</p></div>
+  <ul class="etagere"><li style="--i:0"><div class="objet" role="img" aria-hidden="true"></div><h3>Présenter</h3><p>Votre activité, vos photos, vos horaires, le plan pour venir et un bouton WhatsApp.</p></li><li style="--i:1"><div class="objet" role="img" aria-hidden="true"></div><h3>Vendre</h3><p>Catalogue, menu ou tarifs, avec la commande qui part sur WhatsApp.</p></li><li style="--i:2"><div class="objet" role="img" aria-hidden="true"></div><h3>Réserver</h3><p>Rendez-vous et tables en ligne pour les salons, cabinets, restaurants et locations.</p></li><li style="--i:3"><div class="objet" role="img" aria-hidden="true"></div><h3>Protéger</h3><p>Espace membres avec code, documents réservés et page d’administration.</p></li><li style="--i:4"><div class="objet" role="img" aria-hidden="true"></div><h3>Traduire</h3><p>Français, arabe de droite à gauche, anglais, espagnol : tout le site change en un clic.</p></li><li style="--i:5"><div class="objet" role="img" aria-hidden="true"></div><h3>Animer</h3><p>Apparitions, défilements et objets en 3D, à choisir vous-même dans le Labo.</p></li></ul>
+  <div class="large labo"><p>Dans le Labo, 45 animations et widgets à essayer. Gardez ceux qui vous plaisent, ils iront sur votre site.</p><a class="btn clair" href="lab.html">Ouvrir le Labo</a></div>
+</section>
+
+<section class="methode" id="methode"><div class="large">
+  <h2>Du mur blanc à l’ouverture.</h2>
+  <p>Vous suivez chaque étape sur WhatsApp, avec une trace écrite de tout.</p>
+  <ol><li><img src="assets/img/etape-1.webp" width="900" height="900" loading="lazy" decoding="async" alt=""><p class="quand">Jour 1</p><h3>Vous écrivez</h3><p>Quelques messages pour comprendre votre activité et vos envies.</p></li><li><img src="assets/img/etape-2.webp" width="900" height="900" loading="lazy" decoding="async" alt=""><p class="quand">Jours 2 à 5</p><h3>Première version</h3><p>Un lien privé pour voir le site sur votre téléphone.</p></li><li><img src="assets/img/etape-3.webp" width="900" height="900" loading="lazy" decoding="async" alt=""><p class="quand">Jours 5 à 8</p><h3>Ajustements</h3><p>Textes, couleurs, photos, ordre des sections : vous demandez, c’est fait.</p></li><li><img src="assets/img/etape-4.webp" width="900" height="900" loading="lazy" decoding="async" alt=""><p class="quand">Livraison</p><h3>Ouverture</h3><p>Le site est en ligne, prêt à partager sur Instagram, WhatsApp et Google.</p></li></ol>
 </div></section>
 
-<section id="services"><div class="wrap">
-  <div class="tete"><h2>Ce que votre site peut faire.</h2><p>Du site d'une page à la plateforme complète. Chaque projet est dessiné pour votre activité, jamais copié d'un modèle.</p></div>
-  <dl class="services">
-    <div><dt>Présenter</dt><dd>Votre activité, vos photos, vos horaires, le plan pour venir et un bouton WhatsApp.</dd></div>
-    <div><dt>Montrer vos produits</dt><dd>Catalogue, menu de restaurant ou tarifs, avec la commande en un clic sur WhatsApp.</dd></div>
-    <div><dt>Prendre les réservations</dt><dd>Rendez-vous et réservations en ligne pour salons, cabinets, restaurants et locations.</dd></div>
-    <div><dt>Réserver un accès</dt><dd>Espace membres avec code, documents protégés et page d'administration.</dd></div>
-    <div><dt>Parler plusieurs langues</dt><dd>Français, arabe de droite à gauche, anglais, espagnol : tout le site change en un clic.</dd></div>
-    <div><dt>Donner envie</dt><dd>Apparitions, défilements et widgets interactifs, à choisir vous-même dans le Labo.</dd></div>
-  </dl>
-  <div class="mesure"><b>90 sur 100</b><span>C'est la note minimale visée dans l'outil de mesure de Google, en vitesse, accessibilité, bonnes pratiques et référencement. Chaque site est testé avant la livraison.</span></div>
+<section class="prix" id="prix"><div class="large">
+  <h2>Des prix fixes, écrits avant de commencer.</h2>
+  <p>La moitié au démarrage, l’autre moitié quand le site vous plaît. Par carte ou PayPal, sans frais ajoutés.</p>
+  <div class="devantures">
+    <article class="dv"><div class="cadre"><h3>Essentiel</h3><p class="montant"><b>39</b> €</p><p>Pour être trouvé en ligne rapidement.</p><ul><li>Site d’une page</li><li>Parfait sur téléphone</li><li>Bouton WhatsApp</li><li>Livraison visée en 5 jours</li></ul><a class="btn clair" data-commander="essentiel" href="commander.html?formule=essentiel">Choisir Essentiel</a></div></article>
+    <article class="dv haute"><div class="store" aria-hidden="true"></div><div class="cadre"><p class="conseil">Recommandé</p><h3>Vitrine</h3><p class="montant"><b>79</b> €</p><p>Le site complet d’un commerce.</p><ul><li>Jusqu’à 4 pages ou sections</li><li>Menu, catalogue ou tarifs</li><li>Google Maps et horaires</li><li>Animations soignées</li><li>Un mois de retouches offert</li><li>Livraison visée en 7 jours</li></ul><a class="btn" data-commander="vitrine" href="commander.html?formule=vitrine">Choisir Vitrine</a></div></article>
+    <article class="dv"><div class="cadre"><h3>Entretien</h3><p class="montant"><b>9</b> € par mois</p><p>Votre site reste toujours à jour.</p><ul><li>Prix, photos et textes</li><li>Petites modifications</li><li>Réponse sous 48 h</li><li>Sans engagement, arrêt en un message</li></ul><a class="btn clair" data-commander="entretien" href="commander.html?formule=entretien">Choisir Entretien</a></div></article>
+  </div>
+  <div class="regler"><h3>Déjà d’accord par message ?</h3><p class="liens"><a data-pay="essentiel" target="_blank" rel="noopener" href="#">Acompte Essentiel, 19,50 €</a><a data-pay="vitrine" target="_blank" rel="noopener" href="#">Acompte Vitrine, 39,50 €</a><a data-pay="entretien" target="_blank" rel="noopener" href="#">Entretien, 9 € par mois</a><a data-pay="libre" target="_blank" rel="noopener" href="#">Montant convenu par écrit</a></p>
+  <p class="note">Paiement sécurisé par PayPal, une carte bancaire suffit. Seul coût possible en plus : un nom de domaine personnalisé, en option, annoncé avant. <a href="conditions.html">Conditions</a>, <a href="remboursement.html">remboursement</a>, <a data-wa-stop target="_blank" rel="noopener" href="#">arrêter mon entretien</a>.</p></div>
 </div></section>
 
-<section id="methode" class="nuit"><div class="wrap">
-  <div class="tete"><h2>Du premier message au site en ligne.</h2><p>Vous suivez chaque étape sur WhatsApp, avec une trace écrite de tout.</p></div>
-  <ol class="etapes">
-    <li><span class="jour">Jour 1</span><h3>Vous écrivez</h3><p>Quelques messages pour comprendre votre activité et vos envies.</p></li>
-    <li><span class="jour">Jours 2 à 5</span><h3>Première version</h3><p>Un lien privé pour voir le site sur votre téléphone.</p></li>
-    <li><span class="jour">Jours 5 à 8</span><h3>Ajustements</h3><p>Textes, couleurs, photos, ordre des sections : vous demandez, c'est fait.</p></li>
-    <li><span class="jour">Livraison</span><h3>En ligne</h3><p>Publié, rapide, prêt à partager sur Instagram, WhatsApp et Google.</p></li>
-  </ol>
-</div></section>
-
-<section id="prix"><div class="wrap">
-  <div class="tete"><h2>Des prix fixes, écrits avant de commencer.</h2><p>La moitié au démarrage, l'autre moitié quand le site vous plaît. Par carte ou PayPal, sans frais ajoutés.</p></div>
-  <div class="plans">
-    <div class="plan"><span class="nom">Essentiel</span><div class="prix num">39<small>€</small></div><p>Pour être trouvé en ligne rapidement.</p>
-      <ul><li>Site d'une page</li><li>Parfait sur téléphone</li><li>Bouton WhatsApp</li><li>Livraison visée en 5 jours</li></ul>
-      <a class="btn fil" href="commander.html?formule=essentiel">Choisir Essentiel</a></div>
-    <div class="plan reco"><span class="nom">Vitrine <em>Recommandé</em></span><div class="prix num">79<small>€</small></div><p>Le site complet d'un commerce.</p>
-      <ul><li>Jusqu'à 4 pages ou sections</li><li>Menu, catalogue ou tarifs</li><li>Google Maps et horaires</li><li>Animations soignées</li><li>Un mois de retouches offert</li></ul>
-      <a class="btn safran" href="commander.html?formule=vitrine">Choisir Vitrine</a></div>
-    <div class="plan"><span class="nom">Entretien</span><div class="prix num">9<small>€ par mois</small></div><p>Votre site reste toujours à jour.</p>
-      <ul><li>Prix, photos et textes</li><li>Petites modifications</li><li>Réponse sous 48 h</li><li>Sans engagement, arrêt en un message</li></ul>
-      <a class="btn fil" href="commander.html?formule=entretien">Choisir Entretien</a></div>
-  </div>
-  <div class="payer">
-    <b>Déjà d'accord par message ?</b>
-    <div class="btns"><a class="btn fil s" data-pay="essentiel" href="#" target="_blank" rel="noopener">Acompte Essentiel, 19,50 €</a><a class="btn fil s" data-pay="vitrine" href="#" target="_blank" rel="noopener">Acompte Vitrine, 39,50 €</a><a class="btn fil s" data-pay="entretien" href="#" target="_blank" rel="noopener">Entretien, 9 € par mois</a><a class="btn fil s" data-pay="libre" href="#" target="_blank" rel="noopener">Montant convenu par écrit</a></div>
-    <p class="petit" style="flex-basis:100%">Paiement sécurisé par PayPal, une carte bancaire suffit. Seul coût possible en plus : un nom de domaine personnalisé, en option, annoncé avant. <a href="conditions.html">Conditions</a>, <a href="remboursement.html">remboursement</a>, <a data-wa-stop href="#" target="_blank" rel="noopener">arrêter mon entretien</a>.</p>
-  </div>
-
-  <form class="calc" id="calc" onsubmit="return false">
-    <div>
-      <h3 class="t">Un besoin particulier ? Calculez votre prix.</h3>
-      <p class="petit" style="margin-bottom:26px;font-size:1.05rem">Le total se met à jour à chaque choix.</p>
-      <fieldset><legend>Type de site</legend><div class="choix">
-        <label><input type="radio" name="f" value="essentiel"><span>Essentiel<small>1 page</small></span></label>
-        <label><input type="radio" name="f" value="vitrine" checked><span>Vitrine<small>jusqu'à 4 pages</small></span></label>
-        <label><input type="radio" name="f" value="plateforme"><span>Plateforme<small>sur mesure</small></span></label>
-      </div></fieldset>
-      <fieldset><legend>Nombre de pages</legend><div class="pas"><button type="button" data-pg="-1" aria-label="Une page de moins">−</button><output id="pg" aria-live="polite">4</output><button type="button" data-pg="1" aria-label="Une page de plus">+</button></div></fieldset>
-      <fieldset><legend>Options</legend><div class="choix" id="opts">
-        <label><input type="checkbox" value="multilingue"><span>Plusieurs langues</span></label>
-        <label><input type="checkbox" value="reservation"><span>Réservation</span></label>
-        <label><input type="checkbox" value="catalogue"><span>Catalogue ou menu</span></label>
-        <label><input type="checkbox" value="animations"><span>Animations du Labo</span></label>
-        <label><input type="checkbox" value="logo"><span>Logo simple</span></label>
-        <label><input type="checkbox" value="express"><span>Livraison express</span></label>
-      </div></fieldset>
-      <fieldset><legend>Après la livraison</legend><div class="choix"><label><input type="checkbox" id="ent"><span>Entretien mensuel<small id="entp"></small></span></label></div></fieldset>
-    </div>
-    <aside class="total" aria-live="polite">
-      <span class="lbl">Votre estimation</span>
-      <div class="som num"><span id="som">79</span><small>€</small></div>
-      <dl><div><dt>Acompte au démarrage</dt><dd id="aco">39,50 €</dd></div><div><dt>Délai visé</dt><dd id="del">7 jours</dd></div><div id="entl" hidden><dt>Entretien</dt><dd id="entv"></dd></div></dl>
-      <a class="btn safran" id="envoi" href="#" target="_blank" rel="noopener">Envoyer sur WhatsApp</a>
-      <p class="petit">Prix indicatif, confirmé par écrit avant de commencer. En envoyant, vous partagez cette estimation avec Babora sur WhatsApp (<a href="confidentialite.html">confidentialité</a>).</p>
-    </aside>
+<section class="calcul" id="calcul"><div class="large">
+  <div><h2>Un besoin particulier&nbsp;?</h2><p>Composez votre site, le total se met à jour à chaque choix.</p>
+  <dl class="sur"><div><dt>Vous voyez avant de payer la suite</dt><dd>La deuxième moitié se paie seulement quand le site vous plaît.</dd></div><div><dt>Tout est écrit</dt><dd>Chaque demande et chaque validation restent dans la conversation.</dd></div><div><dt>La date est annoncée</dt><dd>Elle est confirmée par écrit au démarrage. Si elle n’est pas tenue de notre fait, l’acompte est remboursable.</dd></div><div><dt>Le site est à vous</dt><dd>Vos textes, vos photos, votre nom de domaine : tout vous appartient.</dd></div></dl></div>
+  <form class="calc" id="calc">
+    <fieldset class="choix trois"><legend>Type de site</legend><label><input type="radio" name="f" value="essentiel"><span>Essentiel<small>1 page</small></span></label><label><input type="radio" name="f" value="vitrine" checked><span>Vitrine<small>jusqu’à 4 pages</small></span></label><label><input type="radio" name="f" value="plateforme"><span>Plateforme<small>sur mesure</small></span></label></fieldset>
+    <div class="pages"><span id="pgl">Nombre de pages</span><div role="group" aria-labelledby="pgl"><button type="button" data-pg="-1" aria-label="Une page de moins">−</button><output id="pg" class="num">4</output><button type="button" data-pg="1" aria-label="Une page de plus">+</button></div></div>
+    <fieldset class="choix" id="opts"><legend>Options</legend><label><input type="checkbox" value="multilingue"><span>Plusieurs langues</span></label><label><input type="checkbox" value="reservation"><span>Réservation</span></label><label><input type="checkbox" value="catalogue"><span>Catalogue ou menu</span></label><label><input type="checkbox" value="animations"><span>Animations du Labo</span></label><label><input type="checkbox" value="logo"><span>Logo simple</span></label><label><input type="checkbox" value="express"><span>Livraison express</span></label></fieldset>
+    <fieldset class="choix"><legend>Après la livraison</legend><label><input type="checkbox" id="ent"><span>Entretien mensuel<small id="entp"></small></span></label></fieldset>
+    <div class="total" aria-live="polite"><p><span>Votre estimation</span><b class="num"><span id="som">79</span> €</b></p><dl><div><dt>Acompte au démarrage</dt><dd id="aco" class="num">39,50 €</dd></div><div><dt>Délai visé</dt><dd id="del" class="num">7 jours</dd></div><div id="entl" hidden><dt>Entretien</dt><dd id="entv"></dd></div></dl></div>
+    <a class="btn" id="envoi" href="https://wa.me/212614325435" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.200Zm4.500-6.100c-.2-.1-1.500-.7-1.700-.8s-.4-.1-.6.100-.7.800-.8 1-.3.200-.5.100a6.700 6.700 0 0 1-3.300-2.900c-.3-.4.300-.4.700-1.300a.5.500 0 0 0 0-.4l-.8-1.800c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.300 2.900 2.900 0 0 0-.9 2.200 5 5 0 0 0 1.100 2.700 11.500 11.500 0 0 0 4.400 3.900c1.600.7 2.300.8 3.100.600a2.600 2.600 0 0 0 1.700-1.200 2.100 2.100 0 0 0 .2-1.200c-.1-.1-.3-.2-.8-.400Z"/></svg>Envoyer sur WhatsApp</a>
+    <p class="note">Prix indicatif, confirmé par écrit avant de commencer. En envoyant, vous partagez cette estimation avec Babora sur WhatsApp (<a href="confidentialite.html">confidentialité</a>).</p>
   </form>
 </div></section>
 
-<section id="garanties" style="padding-top:0;margin-top:-20px"><div class="wrap">
-  <div class="tete"><h2>Sans risque pour vous.</h2></div>
-  <ul class="garanties">
-    <li><h3>Vous voyez avant de payer la suite</h3><p>La deuxième moitié se paie seulement quand le site vous plaît.</p></li>
-    <li><h3>Tout est écrit</h3><p>Chaque demande et chaque validation restent dans la conversation.</p></li>
-    <li><h3>La date est annoncée</h3><p>Elle est confirmée par écrit au démarrage. Si elle n'est pas tenue de notre fait, l'acompte est remboursable.</p></li>
-    <li><h3>Le site est à vous</h3><p>Vos textes, vos photos, votre nom de domaine : tout vous appartient.</p></li>
-  </ul>
+<section class="questions" id="questions"><div class="large">
+  <div class="cote"><h2>Vos questions.</h2><p>Une autre&nbsp;? <a data-wa target="_blank" rel="noopener" href="https://wa.me/212614325435">Écrivez sur WhatsApp</a>.</p>
+    <div class="horaires"><h3 id="etat">Réponses par message</h3><ul id="heures"></ul><p class="note">Heures de réponse, heure du Maroc. Prochain démarrage possible&nbsp;: <span id="lundi">lundi</span>.</p></div></div>
+  <div class="liste"><details name="q"><summary>Faut-il s’appeler ou se rencontrer ?</summary><p>Non. Tout se fait par écrit, sur WhatsApp : vos demandes, les retours sur le site, les validations. C’est plus rapide, et vous gardez une trace de tout.</p></details><details name="q"><summary>Je n’ai ni photos ni logo, c’est un problème ?</summary><p>Non. Des photos prises avec un bon téléphone suffisent, et vous recevez la liste précise de celles à prendre. Un logo simple peut aussi être créé.</p></details><details name="q"><summary>Combien coûte l’hébergement ?</summary><p>Pour un site vitrine, l’hébergement est gratuit. Un nom de domaine personnalisé (par exemple votrecommerce.ma) est en option, à votre charge, et sa configuration est incluse.</p></details><details name="q"><summary>Pourrai-je modifier mon site après ?</summary><p>Oui. La formule Vitrine inclut un mois de retouches. Ensuite, vous pouvez demander des changements ponctuels ou prendre l’Entretien à 9 € par mois.</p></details><details name="q"><summary>Comment se passe le paiement ?</summary><p>La moitié au démarrage pour réserver votre place, l’autre moitié quand vous validez le site. Par carte bancaire ou PayPal avec un lien de paiement sécurisé, ou en espèces.</p></details><details name="q"><summary>Et si le résultat ne me plaît pas ?</summary><p>Vous voyez le site avant de payer la deuxième moitié, et les ajustements continuent jusqu’à ce qu’il vous convienne. Le détail est dans la <a href="remboursement.html">politique de remboursement</a>.</p></details><details name="q"><summary>Le site peut-il être en arabe ?</summary><p>Oui : français, arabe avec l’écriture de droite à gauche, anglais, espagnol et d’autres. Le visiteur choisit sa langue et tout le site change.</p></details><details name="q"><summary>Puis-je choisir les animations ?</summary><p>Oui. Dans le <a href="lab.html">Labo</a>, ajoutez les effets qui vous plaisent à votre sélection, puis envoyez la liste sur WhatsApp.</p></details><details name="q"><summary>Mon site sera-t-il visible sur Google ?</summary><p>Il est préparé pour être trouvé : titres, descriptions, vitesse et partage sur les réseaux. Personne ne peut garantir une place précise dans les résultats de Google. La fiche Google Maps de votre commerce peut aussi y être reliée.</p></details></div>
 </div></section>
 
-<section id="dispo" class="bleu"><div class="wrap dispo">
-  <div>
-    <div class="places num"><span id="libres">2</span><small> sur <span id="parmois">3</span></small></div>
-    <h2>places libres en <span id="mois">novembre</span>.</h2>
-    <p>Peu de projets à la fois, pour que chaque site soit soigné et que chaque message reçoive une vraie réponse. Prochain démarrage possible : <b id="lundi"></b>.</p>
-    <div class="ctas"><a class="btn safran" href="commander.html">Réserver ma place</a></div>
-  </div>
-  <div>
-    <p class="heures-t">Heures de réponse, heure du Maroc</p>
-    <ul class="heures" id="heures"></ul>
-  </div>
-</div></section>
-
-<section id="questions"><div class="wrap faq">
-  <div class="tete"><h2>Vos questions.</h2><p>Une autre ? <a class="lien" data-wa href="#" target="_blank" rel="noopener">Écrivez sur WhatsApp</a>.</p></div>
-  <div>
-    <details><summary>Faut-il s'appeler ou se rencontrer ?</summary><p>Non. Tout se fait par écrit, sur WhatsApp : vos demandes, les retours sur le site, les validations. C'est plus rapide, et vous gardez une trace de tout.</p></details>
-    <details><summary>Je n'ai ni photos ni logo, c'est un problème ?</summary><p>Non. Des photos prises avec un bon téléphone suffisent, et vous recevez la liste précise de celles à prendre. Un logo simple peut aussi être créé.</p></details>
-    <details><summary>Combien coûte l'hébergement ?</summary><p>Pour un site vitrine, l'hébergement est gratuit. Un nom de domaine personnalisé (par exemple votrecommerce.ma) est en option, à votre charge, et sa configuration est incluse.</p></details>
-    <details><summary>Pourrai-je modifier mon site après ?</summary><p>Oui. La formule Vitrine inclut un mois de retouches. Ensuite, vous pouvez demander des changements ponctuels ou prendre l'Entretien à 9 € par mois.</p></details>
-    <details><summary>Comment se passe le paiement ?</summary><p>La moitié au démarrage pour réserver votre place, l'autre moitié quand vous validez le site. Par carte bancaire ou PayPal avec un lien de paiement sécurisé, ou en espèces.</p></details>
-    <details><summary>Et si le résultat ne me plaît pas ?</summary><p>Vous voyez le site avant de payer la deuxième moitié, et les ajustements continuent jusqu'à ce qu'il vous convienne. Le détail est dans la <a class="lien" href="remboursement.html">politique de remboursement</a>.</p></details>
-    <details><summary>Le site peut-il être en arabe ?</summary><p>Oui : français, arabe avec l'écriture de droite à gauche, anglais, espagnol et d'autres. Le visiteur choisit sa langue et tout le site change.</p></details>
-    <details><summary>Puis-je choisir les animations ?</summary><p>Oui. Dans le <a class="lien" href="lab.html">Labo</a>, ajoutez les effets qui vous plaisent à votre sélection, puis envoyez la liste sur WhatsApp.</p></details>
-    <details><summary>Mon site sera-t-il visible sur Google ?</summary><p>Il est préparé pour être trouvé : titres, descriptions, vitesse et partage sur les réseaux. Personne ne peut garantir une place précise dans les résultats de Google. La fiche Google Maps de votre commerce peut aussi y être reliée.</p></details>
-  </div>
-</div></section>
+<section class="fin nuit" id="fin">
+  <div class="scene" aria-hidden="true"><img id="attente-nuit" alt="" loading="lazy" decoding="async"><canvas id="rue-nuit"></canvas></div>
+  <div class="dire"><h2>On allume la&nbsp;vôtre&nbsp;?</h2><p class="chapo">La rue dort, votre vitrine reste allumée. Un message suffit pour commencer.</p><div class="actions"><a class="btn lampe" data-commander href="commander.html">Commander mon site</a><a class="btn clair" data-wa target="_blank" rel="noopener" href="https://wa.me/212614325435"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.200Zm4.500-6.100c-.2-.1-1.500-.7-1.700-.8s-.4-.1-.6.100-.7.800-.8 1-.3.200-.5.100a6.700 6.700 0 0 1-3.300-2.900c-.3-.4.300-.4.700-1.300a.5.500 0 0 0 0-.4l-.8-1.800c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.300 2.900 2.900 0 0 0-.9 2.200 5 5 0 0 0 1.100 2.700 11.500 11.500 0 0 0 4.400 3.900c1.600.7 2.300.8 3.100.600a2.600 2.600 0 0 0 1.700-1.200 2.100 2.100 0 0 0 .2-1.200c-.1-.1-.3-.2-.8-.400Z"/></svg>Écrire sur WhatsApp</a></div></div>
+</section>
 </main>
-
-<footer class="fin nuit"><div class="wrap">
-  <h2>On ouvre la vôtre ?</h2>
-  <div class="ctas"><a class="btn safran" href="commander.html">Commander un site</a><a class="btn fil" data-wa href="#" target="_blank" rel="noopener">Écrire sur WhatsApp</a></div>
-  <div class="pied">
-    <div><a class="logo" href="#top"><svg class="mot-b" viewBox="0 0 2726 950" role="img" aria-label="Babora"><path fill="currentColor" d="M492 452Q492 503 475 560Q458 617 434 649Q415 676 365 702Q315 727 281 727Q236 727 164 710Q92 694 57 675L54 81L16 89L6 60L191 4L205 28L201 357L295 247Q353 247 398 274Q442 300 467 346Q492 393 492 452ZM200 608H344V444C344 394 314 366 272 366C230 366 200 394 200 444V608ZM930 660 783 729Q756 710 746 677Q710 699 674 713Q637 727 610 727Q569 727 543 698Q517 669 517 624Q517 604 522 580Q526 557 533 543L745 509L747 480Q749 435 728 410Q707 384 660 384Q639 384 616 388Q593 393 577 400L561 434L534 424L580 280Q657 247 726 247Q797 247 842 284Q887 322 887 402L886 422L876 557L874 593Q874 611 877 622Q880 632 887 643L918 631L930 660ZM740 643 739 622 740 600 743 543 666 561Q662 574 662 596Q662 626 674 640Q686 655 703 655Q719 655 740 643ZM1418 452Q1418 503 1401 560Q1384 617 1360 649Q1341 676 1291 702Q1241 727 1207 727Q1162 727 1090 710Q1018 694 983 675L980 81L942 89L932 60L1117 4L1131 28L1127 357L1221 247Q1279 247 1324 274Q1368 300 1393 346Q1418 393 1418 452ZM1126 608H1270V444C1270 394 1240 366 1198 366C1156 366 1126 394 1126 444V608ZM1905 474Q1905 521 1888 571Q1872 621 1840 659Q1808 690 1766 708Q1723 727 1676 727Q1576 727 1515 668Q1454 609 1454 500Q1454 454 1471 404Q1488 354 1520 316Q1552 285 1594 266Q1637 247 1683 247Q1783 247 1844 306Q1905 365 1905 474ZM1746 650Q1753 620 1757 583Q1761 546 1761 522Q1761 426 1724 380Q1686 333 1614 324Q1607 355 1602 392Q1598 429 1598 452Q1598 547 1636 594Q1673 641 1746 650ZM2128 399 2124 680 2213 683V712H1946V683L1983 680L1980 322L1942 331L1932 301L2090 252L2124 359Q2157 292 2196 255Q2218 247 2249 247Q2291 247 2328 262L2296 392Q2267 386 2222 381Q2177 376 2148 374L2128 399ZM2724 660 2577 729Q2550 710 2540 677Q2504 699 2468 713Q2431 727 2404 727Q2363 727 2337 698Q2311 669 2311 624Q2311 604 2316 580Q2320 557 2327 543L2539 509L2541 480Q2543 435 2522 410Q2501 384 2454 384Q2433 384 2410 388Q2387 393 2371 400L2355 434L2328 424L2374 280Q2451 247 2520 247Q2591 247 2636 284Q2681 322 2681 402L2680 422L2670 557L2668 593Q2668 611 2671 622Q2674 632 2681 643L2712 631L2724 660ZM2534 643 2533 622 2534 600 2537 543 2460 561Q2456 574 2456 596Q2456 626 2468 640Q2480 655 2497 655Q2513 655 2534 643Z"/><path fill="#c9a868" d="M263 754 362 834 279 949 180 868 263 754ZM1189 754 1288 834 1205 949 1106 868 1189 754Z"/></svg></a><p>Studio web indépendant à Casablanca. Sites sur mesure pour les commerces, écoles et indépendants.</p></div>
-    <nav aria-label="Le site"><h4>Le site</h4><a href="#projets">Projets</a><a href="#services">Services</a><a href="#prix">Prix</a><a href="lab.html">Le Labo</a><a href="commander.html">Commander</a></nav>
-    <nav aria-label="Informations légales"><h4>Infos légales</h4><a href="mentions.html">Mentions légales</a><a href="conditions.html">Conditions</a><a href="remboursement.html">Remboursement</a><a href="confidentialite.html">Confidentialité</a><a href="cookies.html">Cookies</a></nav>
-    <nav aria-label="Vos données et contact"><h4>Vous</h4><a href="mes-donnees.html">Mes données</a><button type="button" data-consent-open>Gérer mes préférences</button><a data-wa href="#" target="_blank" rel="noopener">WhatsApp</a><button type="button" id="partager">Partager ce site</button></nav>
+<footer class="pied sombre"><div class="large">
+  <div class="g">
+    <div><span class="logo"><svg viewBox="0 -164 498.96 164" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M0 0L0 -164L20 -164L20 -106L37 -106A37 37 0 0 1 74 -69L74 0ZM87 0L87 -69A37 37 0 0 1 124 -106L161 -106L161 0ZM174 0L174 -164L194 -164L194 -106L211 -106A37 37 0 0 1 248 -69L248 0ZM261 0L261 -71A35 35 0 0 1 296 -106A35 35 0 0 1 331 -71L331 0ZM344 0L344 -106L381 -106A37 37 0 0 1 416.9 -77.95L405.26 -75.05A25 25 0 0 0 381 -94A17 25 0 0 0 364 -69L364 0ZM424.96 0L424.96 -69A37 37 0 0 1 461.96 -106L498.96 -106L498.96 0ZM20 -10L20 -73A21 21 0 0 1 41 -94A21 21 0 0 1 62 -73L62 -10ZM99 -10L99 -73A21 21 0 0 1 120 -94A21 21 0 0 1 141 -73L141 -10ZM194 -10L194 -73A21 21 0 0 1 215 -94A21 21 0 0 1 236 -73L236 -10ZM273 -10L273 -71A23 23 0 0 1 296 -94A23 23 0 0 1 319 -71L319 -10ZM436.96 -10L436.96 -73A21 21 0 0 1 457.96 -94A21 21 0 0 1 478.96 -73L478.96 -10Z"/><path class="portes" d="M20 -10L20 -73A21 21 0 0 1 41 -94A21 21 0 0 1 62 -73L62 -10ZM99 -10L99 -73A21 21 0 0 1 120 -94A21 21 0 0 1 141 -73L141 -10ZM194 -10L194 -73A21 21 0 0 1 215 -94A21 21 0 0 1 236 -73L236 -10ZM273 -10L273 -71A23 23 0 0 1 296 -94A23 23 0 0 1 319 -71L319 -10ZM436.96 -10L436.96 -73A21 21 0 0 1 457.96 -94A21 21 0 0 1 478.96 -73L478.96 -10Z"/></svg></span><p>Studio web indépendant à Casablanca. En arabe, <i lang="ar-Latn">bab</i> veut dire porte.</p></div>
+    <div><h2>Le site</h2><ul><li><a href="#projets">Projets</a></li><li><a href="#services">Services</a></li><li><a href="#prix">Prix</a></li><li><a href="lab.html">Le Labo</a></li><li><a href="commander.html">Commander</a></li></ul></div>
+    <div><h2>Infos légales</h2><ul><li><a href="mentions.html">Mentions légales</a></li><li><a href="conditions.html">Conditions</a></li><li><a href="remboursement.html">Remboursement</a></li><li><a href="confidentialite.html">Confidentialité</a></li><li><a href="cookies.html">Cookies</a></li></ul></div>
+    <div><h2>Vous</h2><ul><li><a data-wa href="https://wa.me/212614325435" target="_blank" rel="noopener">Écrire sur WhatsApp</a></li><li><a href="mes-donnees.html">Mes données</a></li><li><button type="button" data-consent-open>Gérer mes préférences</button></li><li><button type="button" id="partager">Partager ce site</button></li></ul></div>
   </div>
-  <div class="mot" aria-hidden="true"><svg class="mot-b" viewBox="0 0 2726 950" focusable="false"><path fill="currentColor" d="M492 452Q492 503 475 560Q458 617 434 649Q415 676 365 702Q315 727 281 727Q236 727 164 710Q92 694 57 675L54 81L16 89L6 60L191 4L205 28L201 357L295 247Q353 247 398 274Q442 300 467 346Q492 393 492 452ZM200 608H344V444C344 394 314 366 272 366C230 366 200 394 200 444V608ZM930 660 783 729Q756 710 746 677Q710 699 674 713Q637 727 610 727Q569 727 543 698Q517 669 517 624Q517 604 522 580Q526 557 533 543L745 509L747 480Q749 435 728 410Q707 384 660 384Q639 384 616 388Q593 393 577 400L561 434L534 424L580 280Q657 247 726 247Q797 247 842 284Q887 322 887 402L886 422L876 557L874 593Q874 611 877 622Q880 632 887 643L918 631L930 660ZM740 643 739 622 740 600 743 543 666 561Q662 574 662 596Q662 626 674 640Q686 655 703 655Q719 655 740 643ZM1418 452Q1418 503 1401 560Q1384 617 1360 649Q1341 676 1291 702Q1241 727 1207 727Q1162 727 1090 710Q1018 694 983 675L980 81L942 89L932 60L1117 4L1131 28L1127 357L1221 247Q1279 247 1324 274Q1368 300 1393 346Q1418 393 1418 452ZM1126 608H1270V444C1270 394 1240 366 1198 366C1156 366 1126 394 1126 444V608ZM1905 474Q1905 521 1888 571Q1872 621 1840 659Q1808 690 1766 708Q1723 727 1676 727Q1576 727 1515 668Q1454 609 1454 500Q1454 454 1471 404Q1488 354 1520 316Q1552 285 1594 266Q1637 247 1683 247Q1783 247 1844 306Q1905 365 1905 474ZM1746 650Q1753 620 1757 583Q1761 546 1761 522Q1761 426 1724 380Q1686 333 1614 324Q1607 355 1602 392Q1598 429 1598 452Q1598 547 1636 594Q1673 641 1746 650ZM2128 399 2124 680 2213 683V712H1946V683L1983 680L1980 322L1942 331L1932 301L2090 252L2124 359Q2157 292 2196 255Q2218 247 2249 247Q2291 247 2328 262L2296 392Q2267 386 2222 381Q2177 376 2148 374L2128 399ZM2724 660 2577 729Q2550 710 2540 677Q2504 699 2468 713Q2431 727 2404 727Q2363 727 2337 698Q2311 669 2311 624Q2311 604 2316 580Q2320 557 2327 543L2539 509L2541 480Q2543 435 2522 410Q2501 384 2454 384Q2433 384 2410 388Q2387 393 2371 400L2355 434L2328 424L2374 280Q2451 247 2520 247Q2591 247 2636 284Q2681 322 2681 402L2680 422L2670 557L2668 593Q2668 611 2671 622Q2674 632 2681 643L2712 631L2724 660ZM2534 643 2533 622 2534 600 2537 543 2460 561Q2456 574 2456 596Q2456 626 2468 640Q2480 655 2497 655Q2513 655 2534 643Z"/><path fill="#c9a868" d="M263 754 362 834 279 949 180 868 263 754ZM1189 754 1288 834 1205 949 1106 868 1189 754Z"/></svg></div>
-  <div class="bas"><span>© <span id="an">2026</span> Babora, Casablanca</span><span>Dessiné et codé au Maroc</span></div>
+  <div class="f"><span>© <span id="an">2026</span> Babora, Casablanca</span><span>Dessiné et codé au Maroc</span></div>
 </div></footer>
 
-<div class="modal" id="viewer" role="dialog" aria-modal="true" aria-label="Aperçu du projet"><div class="box">
-  <div class="mbar"><b id="vtitle">Projet</b>
-    <div class="devs" role="group" aria-label="Taille de l'aperçu"><button class="on" data-dev="" aria-pressed="true">Ordinateur</button><button data-dev="tab" aria-pressed="false">Tablette</button><button data-dev="mob" aria-pressed="false">Téléphone</button></div>
-    <button class="fermer" id="vclose" aria-label="Fermer l'aperçu"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2l12 12M14 2L2 14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button></div>
-  <div class="stage"><div class="device" id="device"><iframe id="vframe" title="Aperçu du projet"></iframe></div></div>
-  <div class="mfoot"><span>C'est le vrai site : faites défiler et cliquez dedans.</span><div><a class="btn fil s" id="vopen" href="#" target="_blank" rel="noopener">Ouvrir dans un onglet</a><a class="btn cobalt s" id="vwa" href="#" target="_blank" rel="noopener">Je veux un site comme ça</a></div></div>
-</div></div>
-
+<dialog class="visionneuse sombre" id="visio" aria-labelledby="vt"><div class="barre"><h2 id="vt">Projet</h2><div class="tailles" role="group" aria-label="Taille de l'écran"><button type="button" data-l="1280" aria-pressed="true">Ordinateur</button><button type="button" data-l="820" aria-pressed="false">Tablette</button><button type="button" data-l="390" aria-pressed="false">Téléphone</button></div><button type="button" class="x" id="vx">Fermer</button></div><div class="plateau"><div class="appareil" id="appareil"><iframe id="vf" title="Site du projet" loading="lazy"></iframe></div></div><div class="barre bas"><p>C’est le vrai site : faites défiler et cliquez dedans.</p><a class="lien" id="vo" target="_blank" rel="noopener" href="#">Ouvrir dans un onglet</a><a class="btn lampe" id="vw" target="_blank" rel="noopener" href="#">Je veux un site comme ça</a></div></dialog>
+<dialog class="cinema sombre" id="cinema" aria-label="Film de présentation"><button type="button" class="x" id="cx">Fermer</button><video id="lefilm" playsinline controls preload="none" poster="assets/img/film.jpg"></video></dialog>
+<div class="mot" id="mot" role="status" aria-live="polite"></div>
 <script src="assets/config.js"></script>
-<script src="assets/consent.js"></script>
-<script src="assets/b3.js"></script>
-<script>(function(){var v=document.getElementById("lefilm");if(!v)return;if(matchMedia("(prefers-reduced-motion: reduce)").matches){v.controls=true;return}var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){v.play().catch(function(){v.controls=true})}else v.pause()})},{threshold:.35});io.observe(v);v.addEventListener("click",function(){v.paused?v.play():v.pause()})})();</script>
+<script src="assets/consent.js" defer></script>
+<script src="assets/commun.js" defer></script>
+<script src="assets/vitrine.js" defer></script>
+<script src="assets/mini.js" defer></script>
+<script src="assets/accueil.js" defer></script>
 </body>
 </html>

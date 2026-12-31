@@ -30,15 +30,15 @@
     }
   };
 
-  var css = ".bbc{position:fixed;z-index:2147483000;left:16px;bottom:16px;width:min(420px,calc(100% - 32px));padding:20px;border-radius:18px;background:var(--card,#151517);color:var(--text,#f3efe7);border:1px solid var(--line2,rgba(255,255,255,.16));box-shadow:0 24px 60px -12px rgba(0,0,0,.55);font:400 14px/1.55 'Babora Texte',system-ui,sans-serif;transform:translateY(20px);opacity:0;transition:transform .45s cubic-bezier(.22,1,.36,1),opacity .45s}" +
+  var css = ".bbc{position:fixed;z-index:90;left:18px;bottom:18px;width:min(390px,calc(100% - 36px));padding:19px 20px 16px;border-radius:22px 22px 4px 4px;background:#fbfbf9;color:#1a1d19;box-shadow:0 0 0 1px rgba(26,29,25,.1),0 26px 50px -18px rgba(20,24,18,.5);font:400 16.5px/1.5 'Babora Texte',system-ui,sans-serif;transform:translateY(24px);opacity:0;transition:transform .5s cubic-bezier(.22,.8,.24,1),opacity .35s}" +
     ".bbc.on{transform:none;opacity:1}" +
-    ".bbc h2{font:400 21px/1.15 'Babora Titres',Georgia,serif;margin:0 0 8px;letter-spacing:0;color:inherit;text-transform:none}" +
-    ".bbc p{margin:0 0 14px;color:var(--soft,#bdb8af)}" +
-    ".bbc a{color:inherit;text-decoration:underline;text-underline-offset:2px}" +
-    ".bbc .r{display:flex;gap:8px}" +
-    ".bbc button{flex:1;height:44px;border-radius:999px;font:600 14px/1 'Babora Texte',system-ui,sans-serif;cursor:pointer;border:1px solid var(--line2,rgba(255,255,255,.2));background:transparent;color:inherit}" +
-    ".bbc button:hover{background:rgba(127,127,127,.12)}" +
-    ".bbc button:focus-visible{outline:2px solid var(--accent,#c9a868);outline-offset:2px}" +
+    ".bbc p{margin:0 0 13px;color:#2f342e}" +
+    ".bbc a{color:inherit;text-underline-offset:3px}" +
+    ".bbc .r{display:grid;grid-template-columns:1fr 1fr;gap:10px}" +
+    ".bbc button{min-height:46px;padding:9px 14px 10px;border:0;border-radius:15px 15px 3px 3px;background:#e4e5e1;color:#1a1d19;font:600 17px/1.2 'Babora Texte',system-ui,sans-serif;cursor:pointer;transition:background-color .2s}" +
+    ".bbc button:hover{background:#d5d7d1}" +
+    ".bbc button:focus-visible{outline:3px solid #2a6bd1;outline-offset:3px}" +
+    "@media (max-width:560px){.bbc{left:12px;bottom:12px;width:calc(100% - 24px);padding:16px 16px 13px;font-size:16px}}" +
     "@media (prefers-reduced-motion:reduce){.bbc{transition:none}}";
   var box;
   function show() {
@@ -46,8 +46,7 @@
       var st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
       box = document.createElement("section");
       box.className = "bbc"; box.setAttribute("role", "region"); box.setAttribute("aria-label", "Choix de stockage");
-      box.innerHTML = '<h2>Vos préférences, votre choix</h2>' +
-        '<p>Ce site n\'utilise <b>aucun cookie</b>, aucune publicité et aucune mesure d\'audience. Il peut seulement garder vos préférences (votre sélection d\'animations dans le Labo) sur votre appareil. <a href="' + ROOT + 'cookies.html">En savoir plus</a></p>' +
+      box.innerHTML = '<p>Ce site n’utilise <b>aucun cookie</b>. Peut-il garder vos préférences sur cet appareil ? <a href="' + ROOT + 'cookies.html">En savoir plus</a></p>' +
         '<div class="r"><button type="button" data-c="no">Refuser</button><button type="button" data-c="yes">Accepter</button></div>';
       box.addEventListener("click", function (e) {
         var b = e.target.closest("[data-c]"); if (!b) return;
@@ -55,14 +54,19 @@
         box.classList.remove("on"); setTimeout(function () { box.hidden = true; }, 450);
         document.dispatchEvent(new CustomEvent("bb:consent", { detail: b.dataset.c }));
       });
-      var sk = document.querySelector(".skip"); if (sk && sk.nextSibling) document.body.insertBefore(box, sk.nextSibling); else document.body.insertBefore(box, document.body.firstChild);
+      var sk = document.querySelector(".saut"); if (sk && sk.nextSibling) document.body.insertBefore(box, sk.nextSibling); else document.body.insertBefore(box, document.body.firstChild);
     }
     box.hidden = false;
     requestAnimationFrame(function () { requestAnimationFrame(function () { box.classList.add("on"); }); });
   }
   function init() {
     document.addEventListener("click", function (e) { var o = e.target.closest("[data-consent-open]"); if (o) { e.preventDefault(); show(); } });
-    if (read() === null) setTimeout(show, 900);
+    if (read() !== null) return;
+    /* sur l'accueil, on laisse d'abord essayer la vitrine : rien n'est enregistre avant un choix */
+    var rue = document.getElementById("projets");
+    if (!rue) { setTimeout(show, 1800); return; }
+    var vu = function () { if (rue.getBoundingClientRect().top < innerHeight * .45) { removeEventListener("scroll", vu); setTimeout(show, 700); } };
+    addEventListener("scroll", vu, { passive: true });
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
 })();

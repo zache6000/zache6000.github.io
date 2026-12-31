@@ -1,272 +1,126 @@
 <!DOCTYPE html>
-<html lang="fr" data-theme="dark">
+<html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Commander un site · Babora</title>
-<meta name="theme-color" content="#efeeea">
-<link rel="icon" type="image/svg+xml" href="brand/mark.svg">
-<link rel="apple-touch-icon" href="brand/icon-512.png">
-<link rel="stylesheet" href="assets/site.css">
-<style>
-  .order{display:grid;grid-template-columns:1fr 340px;gap:40px;padding-top:50px;padding-bottom:100px;align-items:start}
-  .order h1{font-size:clamp(2.2rem,5vw,3.4rem);letter-spacing:-.035em;line-height:1.05;font-weight:600;margin-bottom:10px}
-  .order .lead{color:var(--soft);margin-bottom:34px}
-  .track{display:flex;gap:8px;margin-bottom:34px}
-  .track span{flex:1;color:var(--faint);position:relative;padding-top:12px}
-  .track span::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;border-radius:3px;background:var(--line)}
-  .track span::after{content:"";position:absolute;top:0;left:0;right:0;height:3px;border-radius:3px;background:var(--ink);transform:scaleX(0);transform-origin:0;transition:transform .7s var(--ease)}
-  .track span.on{color:var(--ink)}
-  .track span.on::after{transform:scaleX(1)}
-  .stage{position:relative}
-  .pane{display:none}
-  .pane.on{display:block;animation:paneIn .6s var(--ease) both}
-  .pane.back.on{animation-name:paneBack}
-  @keyframes paneIn{from{opacity:0;transform:translateX(30px)}to{opacity:1;transform:none}}
-  @keyframes paneBack{from{opacity:0;transform:translateX(-30px)}to{opacity:1;transform:none}}
-  .opts{display:grid;gap:10px}
-  .opt{display:flex;gap:16px;align-items:center;background:var(--paper);border-radius:16px;padding:20px 22px;cursor:pointer;box-shadow:0 0 0 1px var(--line);transition:box-shadow .3s,transform .3s var(--ease)}
-  .opt:hover{transform:translateY(-2px)}
-  .opt:has(input:checked){box-shadow:0 0 0 2px var(--ink)}
-  .opt input{position:absolute;opacity:0;pointer-events:none}
-  .radio{width:20px;height:20px;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--faint);flex:none;position:relative;transition:box-shadow .3s}
-  .opt:has(input:checked) .radio{box-shadow:inset 0 0 0 6px var(--ink)}
-  .opt div{flex:1}
-  .opt b{display:block;font-weight:600}
-  .opt small{color:var(--soft);font-size:.92rem}
-  .opt .p{font-weight:600;white-space:nowrap}
-  .field{display:block;margin-bottom:16px}
-  .field span{display:block;font-weight:500;margin-bottom:6px;font-size:.95rem}
-  .field span i{font-style:normal;color:var(--faint);font-weight:400}
-  .field input,.field select,.field textarea{width:100%;padding:14px 16px;border:0;border-radius:12px;background:var(--paper);box-shadow:0 0 0 1px var(--line);font:inherit;color:var(--ink);transition:box-shadow .25s}
-  .field input:focus,.field select:focus,.field textarea:focus{outline:none;box-shadow:0 0 0 2px var(--ink)}
-  .field.bad input{box-shadow:0 0 0 2px var(--accent)}
-  .field textarea{min-height:110px;resize:vertical}
-  .two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-  .chips{display:flex;flex-wrap:wrap;gap:8px}
-  .chips label{cursor:pointer}
-  .chips input{position:absolute;opacity:0;pointer-events:none}
-  .chips span{display:inline-block;padding:9px 15px;border-radius:999px;background:var(--paper);box-shadow:0 0 0 1px var(--line);font-size:.93rem;transition:all .25s}
-  .chips input:checked+span{background:var(--ink);color:#fff;box-shadow:none}
-  .actions{display:flex;justify-content:space-between;align-items:center;margin-top:28px;gap:12px}
-  .link{background:none;border:0;font:inherit;color:var(--soft);cursor:pointer;padding:10px 0}
-  .link:hover{color:var(--ink)}
-  .err{color:var(--accent);font-size:.92rem;margin-top:4px;min-height:1.4em}
-  .summary{position:sticky;top:96px;background:var(--ink);color:#eeece7;border-radius:22px;padding:28px}
-  .summary .mono{color:#8d8c89}
-  .summary h3{font-size:1.4rem;font-weight:600;margin:6px 0 2px;color:#fff}
-  .summary .big{font-size:2.4rem;font-weight:600;letter-spacing:-.03em;color:#fff;margin:14px 0 4px;transition:opacity .3s}
-  .summary ul{list-style:none;margin:16px 0;border-top:1px solid #2a2a2d}
-  .summary li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid #2a2a2d;font-size:.93rem}
-  .summary li span:first-child{color:#8d8c89}
-  .summary .tiny{font-size:.85rem;color:#8d8c89}
-  .recap{background:var(--paper);border-radius:18px;padding:8px 22px;box-shadow:0 0 0 1px var(--line);margin-bottom:22px}
-  .recap div{display:flex;justify-content:space-between;gap:20px;padding:12px 0;border-bottom:1px solid var(--line)}
-  .recap div:last-child{border:0}
-  .recap span:first-child{color:var(--soft)}
-  .recap span:last-child{text-align:right}
-  .recap .tot span{font-weight:600;color:var(--ink)}
-  .pay{display:grid;gap:10px}
-  .pay .btn{justify-content:center;padding:16px}
-  .pay .paypal{background:#ffc439;color:#111!important}
-  .pay .paypal::before{background:#f0b429}
-  .pay .off{background:#e8e6e1;color:#9a9a9e!important;pointer-events:none}
-  .done{display:none;text-align:center;padding:30px 0}
-  .done.on{display:block;animation:paneIn .6s var(--ease) both}
-  .check{width:64px;height:64px;border-radius:50%;background:var(--green);margin:0 auto 18px;display:grid;place-items:center}
-  .check svg{width:30px;height:30px;stroke:#fff;stroke-width:3;fill:none;stroke-dasharray:30;stroke-dashoffset:30;animation:draw .6s .2s var(--ease) forwards}
-  @keyframes draw{to{stroke-dashoffset:0}}
-  .note{color:var(--soft);font-size:.9rem;margin-top:16px}
-  @media(max-width:900px){.order{grid-template-columns:1fr}.summary{position:static;order:-1}}
-  @media(max-width:560px){.two{grid-template-columns:1fr}}
-</style>
-<link rel="stylesheet" href="assets/commander-v2.css">
-<script>try{var t=localStorage.getItem("bb-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
-<link rel="stylesheet" href="assets/skin3.css">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Commander un site, Babora</title>
+<meta name="description" content="Commandez le site de votre commerce en trois étapes. Prix fixe dès 39 €, réponse sur WhatsApp, sans appel.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Babora">
+<meta property="og:locale" content="fr_MA">
+<meta property="og:url" content="https://babora.vercel.app/commander.html">
+<meta property="og:title" content="Commander un site, Babora">
+<meta property="og:description" content="Commandez le site de votre commerce en trois étapes. Prix fixe dès 39 €, réponse sur WhatsApp, sans appel.">
+<meta property="og:image" content="https://babora.vercel.app/brand/partage.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://babora.vercel.app/commander.html">
+<meta name="theme-color" content="#f1f1ee">
+<link rel="icon" type="image/svg+xml" href="brand/icone.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="brand/icone-32.png">
+<link rel="apple-touch-icon" href="brand/icone-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preload" href="assets/fonts/babora-titres.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/babora-texte.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/base.css">
+<link rel="stylesheet" href="assets/accueil.css">
+<link rel="stylesheet" href="assets/commander.css">
 </head>
 <body>
-<div class="progress"></div>
-<header class="top">
-  <div class="wrap">
-    <a class="brand" href="index.html"><svg class="mot-b" viewBox="0 0 2726 950" role="img" aria-label="Babora"><path fill="currentColor" d="M492 452Q492 503 475 560Q458 617 434 649Q415 676 365 702Q315 727 281 727Q236 727 164 710Q92 694 57 675L54 81L16 89L6 60L191 4L205 28L201 357L295 247Q353 247 398 274Q442 300 467 346Q492 393 492 452ZM200 608H344V444C344 394 314 366 272 366C230 366 200 394 200 444V608ZM930 660 783 729Q756 710 746 677Q710 699 674 713Q637 727 610 727Q569 727 543 698Q517 669 517 624Q517 604 522 580Q526 557 533 543L745 509L747 480Q749 435 728 410Q707 384 660 384Q639 384 616 388Q593 393 577 400L561 434L534 424L580 280Q657 247 726 247Q797 247 842 284Q887 322 887 402L886 422L876 557L874 593Q874 611 877 622Q880 632 887 643L918 631L930 660ZM740 643 739 622 740 600 743 543 666 561Q662 574 662 596Q662 626 674 640Q686 655 703 655Q719 655 740 643ZM1418 452Q1418 503 1401 560Q1384 617 1360 649Q1341 676 1291 702Q1241 727 1207 727Q1162 727 1090 710Q1018 694 983 675L980 81L942 89L932 60L1117 4L1131 28L1127 357L1221 247Q1279 247 1324 274Q1368 300 1393 346Q1418 393 1418 452ZM1126 608H1270V444C1270 394 1240 366 1198 366C1156 366 1126 394 1126 444V608ZM1905 474Q1905 521 1888 571Q1872 621 1840 659Q1808 690 1766 708Q1723 727 1676 727Q1576 727 1515 668Q1454 609 1454 500Q1454 454 1471 404Q1488 354 1520 316Q1552 285 1594 266Q1637 247 1683 247Q1783 247 1844 306Q1905 365 1905 474ZM1746 650Q1753 620 1757 583Q1761 546 1761 522Q1761 426 1724 380Q1686 333 1614 324Q1607 355 1602 392Q1598 429 1598 452Q1598 547 1636 594Q1673 641 1746 650ZM2128 399 2124 680 2213 683V712H1946V683L1983 680L1980 322L1942 331L1932 301L2090 252L2124 359Q2157 292 2196 255Q2218 247 2249 247Q2291 247 2328 262L2296 392Q2267 386 2222 381Q2177 376 2148 374L2128 399ZM2724 660 2577 729Q2550 710 2540 677Q2504 699 2468 713Q2431 727 2404 727Q2363 727 2337 698Q2311 669 2311 624Q2311 604 2316 580Q2320 557 2327 543L2539 509L2541 480Q2543 435 2522 410Q2501 384 2454 384Q2433 384 2410 388Q2387 393 2371 400L2355 434L2328 424L2374 280Q2451 247 2520 247Q2591 247 2636 284Q2681 322 2681 402L2680 422L2670 557L2668 593Q2668 611 2671 622Q2674 632 2681 643L2712 631L2724 660ZM2534 643 2533 622 2534 600 2537 543 2460 561Q2456 574 2456 596Q2456 626 2468 640Q2480 655 2497 655Q2513 655 2534 643Z"/><path fill="#c9a868" d="M263 754 362 834 279 949 180 868 263 754ZM1189 754 1288 834 1205 949 1106 868 1189 754Z"/></svg></a>
-    <nav class="menu"><a href="index.html#projets">Projets</a><a href="index.html#dispo">Disponibilités</a><a class="btn small ghost" href="index.html">← Retour</a></nav>
-  </div>
-</header>
-
-<main class="wrap order">
+<a class="saut" href="#contenu">Aller au contenu</a>
+<header class="tete posee" id="tete"><div class="in">
+  <a class="logo" href="./" aria-label="Babora, accueil"><svg viewBox="0 -164 498.96 164" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M0 0L0 -164L20 -164L20 -106L37 -106A37 37 0 0 1 74 -69L74 0ZM87 0L87 -69A37 37 0 0 1 124 -106L161 -106L161 0ZM174 0L174 -164L194 -164L194 -106L211 -106A37 37 0 0 1 248 -69L248 0ZM261 0L261 -71A35 35 0 0 1 296 -106A35 35 0 0 1 331 -71L331 0ZM344 0L344 -106L381 -106A37 37 0 0 1 416.9 -77.95L405.26 -75.05A25 25 0 0 0 381 -94A17 25 0 0 0 364 -69L364 0ZM424.96 0L424.96 -69A37 37 0 0 1 461.96 -106L498.96 -106L498.96 0ZM20 -10L20 -73A21 21 0 0 1 41 -94A21 21 0 0 1 62 -73L62 -10ZM99 -10L99 -73A21 21 0 0 1 120 -94A21 21 0 0 1 141 -73L141 -10ZM194 -10L194 -73A21 21 0 0 1 215 -94A21 21 0 0 1 236 -73L236 -10ZM273 -10L273 -71A23 23 0 0 1 296 -94A23 23 0 0 1 319 -71L319 -10ZM436.96 -10L436.96 -73A21 21 0 0 1 457.96 -94A21 21 0 0 1 478.96 -73L478.96 -10Z"/><path class="portes" d="M20 -10L20 -73A21 21 0 0 1 41 -94A21 21 0 0 1 62 -73L62 -10ZM99 -10L99 -73A21 21 0 0 1 120 -94A21 21 0 0 1 141 -73L141 -10ZM194 -10L194 -73A21 21 0 0 1 215 -94A21 21 0 0 1 236 -73L236 -10ZM273 -10L273 -71A23 23 0 0 1 296 -94A23 23 0 0 1 319 -71L319 -10ZM436.96 -10L436.96 -73A21 21 0 0 1 457.96 -94A21 21 0 0 1 478.96 -73L478.96 -10Z"/></svg></a>
+  <nav aria-label="Principal"><a href="./#projets">Projets</a><a href="./#services">Services</a><a href="./#prix">Prix</a><a href="lab.html">Le Labo</a><a href="./#questions">Questions</a></nav>
+  <a class="btn cmd" data-commander href="commander.html">Commander</a>
+  <button class="menu-b" id="menu-b" type="button" aria-expanded="false" aria-controls="tiroir">Menu</button>
+</div></header>
+<div class="tiroir nuit" id="tiroir" role="dialog" aria-modal="true" aria-label="Menu">
+  <div class="haut"><span class="logo"><svg viewBox="0 -164 498.96 164" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M0 0L0 -164L20 -164L20 -106L37 -106A37 37 0 0 1 74 -69L74 0ZM87 0L87 -69A37 37 0 0 1 124 -106L161 -106L161 0ZM174 0L174 -164L194 -164L194 -106L211 -106A37 37 0 0 1 248 -69L248 0ZM261 0L261 -71A35 35 0 0 1 296 -106A35 35 0 0 1 331 -71L331 0ZM344 0L344 -106L381 -106A37 37 0 0 1 416.9 -77.95L405.26 -75.05A25 25 0 0 0 381 -94A17 25 0 0 0 364 -69L364 0ZM424.96 0L424.96 -69A37 37 0 0 1 461.96 -106L498.96 -106L498.96 0ZM20 -10L20 -73A21 21 0 0 1 41 -94A21 21 0 0 1 62 -73L62 -10ZM99 -10L99 -73A21 21 0 0 1 120 -94A21 21 0 0 1 141 -73L141 -10ZM194 -10L194 -73A21 21 0 0 1 215 -94A21 21 0 0 1 236 -73L236 -10ZM273 -10L273 -71A23 23 0 0 1 296 -94A23 23 0 0 1 319 -71L319 -10ZM436.96 -10L436.96 -73A21 21 0 0 1 457.96 -94A21 21 0 0 1 478.96 -73L478.96 -10Z"/><path class="portes" d="M20 -10L20 -73A21 21 0 0 1 41 -94A21 21 0 0 1 62 -73L62 -10ZM99 -10L99 -73A21 21 0 0 1 120 -94A21 21 0 0 1 141 -73L141 -10ZM194 -10L194 -73A21 21 0 0 1 215 -94A21 21 0 0 1 236 -73L236 -10ZM273 -10L273 -71A23 23 0 0 1 296 -94A23 23 0 0 1 319 -71L319 -10ZM436.96 -10L436.96 -73A21 21 0 0 1 457.96 -94A21 21 0 0 1 478.96 -73L478.96 -10Z"/></svg></span><button type="button" id="menu-x">Fermer</button></div>
+  <a class="g" href="./#projets">Projets</a><a class="g" href="./#services">Services</a><a class="g" href="./#prix">Prix</a><a class="g" href="lab.html">Le Labo</a><a class="g" href="./#questions">Questions</a>
+  <div class="bas"><a class="btn lampe" data-commander href="commander.html">Commander mon site</a><a class="btn clair" data-wa href="https://wa.me/212614325435" target="_blank" rel="noopener">Écrire sur WhatsApp</a></div>
+</div>
+<main id="contenu" class="cmd-p"><div class="large">
   <div>
-    <h1 class="words">Commandez votre site.</h1>
-    <p class="lead rv" style="--d:.3s">Trois étapes, deux minutes. Réponse sur WhatsApp, en général sous 24h, sans appel.</p>
-
-    <div class="track mono rv" style="--d:.4s"><span id="t1" class="on">1 · Formule</span><span id="t2">2 · Votre projet</span><span id="t3">3 · Confirmation</span></div>
-
-    <form id="form" class="stage rv" style="--d:.45s" novalidate>
-      <div class="pane on" data-pane="1">
-        <div class="opts">
-          <label class="opt"><input type="radio" name="formule" value="essentiel"><span class="radio"></span><div><b>Essentiel</b><small>Une page, bouton WhatsApp, livraison visée : 5 jours</small></div><span class="p">39 €</span></label>
-          <label class="opt"><input type="radio" name="formule" value="vitrine" checked><span class="radio"></span><div><b>Vitrine</b><small>Jusqu'à 4 pages, menu ou catalogue, Google Maps, 1 mois de retouches</small></div><span class="p">79 €</span></label>
-          <label class="opt"><input type="radio" name="formule" value="entretien"><span class="radio"></span><div><b>Entretien</b><small>Mises à jour de votre site existant</small></div><span class="p">9 €/mois</span></label>
-          <label class="opt"><input type="radio" name="formule" value="sur-mesure"><span class="radio"></span><div><b>Sur mesure</b><small>Plateforme, espace membres, réservation en ligne…</small></div><span class="p">Sur devis</span></label>
-        </div>
-        <div class="actions"><span></span><button type="button" class="btn" data-next>Continuer <span class="arr">→</span></button></div>
-      </div>
-
-      <div class="pane" data-pane="2">
-        <div class="two">
-          <label class="field" data-req><span>Votre prénom ou nom</span><input type="text" name="nom" autocomplete="name"></label>
-          <label class="field" data-req><span>Nom du commerce</span><input type="text" name="commerce"></label>
-        </div>
-        <label class="field" data-req><span>Ville</span><input type="text" name="ville" autocomplete="address-level2"></label>
-        <p class="note" style="margin:-4px 0 14px">Pas besoin de numéro : vous nous écrivez depuis votre WhatsApp.</p>
-        <div class="field"><span>Type d'activité</span>
-          <div class="chips">
-            <label><input type="radio" name="activite" value="Café / restaurant" checked><span>Café / restaurant</span></label>
-            <label><input type="radio" name="activite" value="Boutique"><span>Boutique</span></label>
-            <label><input type="radio" name="activite" value="Artisanat"><span>Artisanat</span></label>
-            <label><input type="radio" name="activite" value="Beauté / bien-être"><span>Beauté / bien-être</span></label>
-            <label><input type="radio" name="activite" value="École / cours"><span>École / cours</span></label>
-            <label><input type="radio" name="activite" value="Autre"><span>Autre</span></label>
-          </div>
-        </div>
-        <label class="field"><span>Démarrage souhaité</span><select name="debut" id="debut"></select></label>
-        <label class="field"><span>Votre projet <i>(facultatif)</i></span><textarea name="details" placeholder="Ex : je veux montrer mon menu et recevoir des réservations"></textarea></label>
-        <fieldset class="consents">
-          <legend class="sr">Accords</legend>
-          <label class="ck"><input type="checkbox" name="c_cgv"><span>J'ai lu et j'accepte les <a href="conditions.html" target="_blank">conditions de service</a> et la <a href="remboursement.html" target="_blank">politique de remboursement</a>.</span></label>
-          <label class="ck"><input type="checkbox" name="c_rgpd"><span>J'accepte que Babora utilise ces informations uniquement pour répondre à ma demande et réaliser mon site (<a href="confidentialite.html" target="_blank">confidentialité</a>).</span></label>
-          <label class="ck"><input type="checkbox" name="c_age"><span>J'ai 18 ans ou plus, ou j'ai l'accord d'un parent ou tuteur légal.</span></label>
+    <h1>Commandez votre&nbsp;site.</h1>
+    <p class="chapo">Trois étapes, deux minutes. La réponse arrive sur WhatsApp, en général sous 24 h.</p>
+    <ol class="pas3" aria-label="Étapes"><li>Formule</li><li>Votre commerce</li><li>Confirmation</li></ol>
+    <form id="form" novalidate>
+      <div class="volet" data-v="1">
+        <h2 class="vh" tabindex="-1">Choisissez une formule</h2>
+        <fieldset class="formules"><legend class="vh">Formule</legend>
+          <label><input type="radio" name="formule" value="essentiel"><span><b>Essentiel</b><small>Une page, bouton WhatsApp, livraison visée en 5 jours</small><em>39 €</em></span></label>
+          <label><input type="radio" name="formule" value="vitrine" checked><span><b>Vitrine</b><small>Jusqu’à 4 pages, menu ou catalogue, Google Maps, un mois de retouches</small><em>79 €</em></span></label>
+          <label><input type="radio" name="formule" value="entretien"><span><b>Entretien</b><small>Mises à jour de votre site existant</small><em>9 € par mois</em></span></label>
+          <label><input type="radio" name="formule" value="sur-mesure"><span><b>Sur mesure</b><small>Plateforme, espace membres, réservation en ligne</small><em>Sur devis</em></span></label>
         </fieldset>
-        <p class="err" id="err" role="alert"></p>
-        <div class="actions"><button type="button" class="link" data-prev>← Retour</button><button type="button" class="btn" data-next>Voir le récapitulatif <span class="arr">→</span></button></div>
+        <div class="suite"><span></span><button type="button" class="btn" data-suite>Continuer</button></div>
       </div>
-
-      <div class="pane" data-pane="3">
-        <div class="recap" id="recap"></div>
-        <div class="pay" id="pay"></div>
-        <p class="note">Conditions et politique de remboursement acceptées. Rien n'est débité sans votre accord. Après l'envoi, vous recevez un message WhatsApp pour envoyer vos photos et votre logo.</p>
-        <div class="actions"><button type="button" class="link" data-prev>← Modifier</button><span></span></div>
+      <div class="volet" data-v="2" hidden>
+        <h2 class="vh" tabindex="-1">Parlez de votre commerce</h2>
+        <label class="champ" data-requis><span>Nom du commerce</span><input type="text" name="commerce" maxlength="60" autocomplete="organization"><small class="dit">Écrivez le nom de votre commerce.</small></label>
+        <div class="deux">
+          <label class="champ" data-requis><span>Votre prénom ou nom</span><input type="text" name="nom" maxlength="60" autocomplete="name"><small class="dit">Écrivez votre prénom ou votre nom.</small></label>
+          <label class="champ" data-requis><span>Ville</span><input type="text" name="ville" maxlength="60" autocomplete="address-level2"><small class="dit">Écrivez votre ville.</small></label>
+        </div>
+        <fieldset class="choix"><legend>Type d’activité</legend><label><input type="radio" name="activite" value="Café ou restaurant" checked><span>Café ou restaurant</span></label><label><input type="radio" name="activite" value="Boutique"><span>Boutique</span></label><label><input type="radio" name="activite" value="Beauté, bien-être"><span>Beauté, bien-être</span></label><label><input type="radio" name="activite" value="Cabinet"><span>Cabinet</span></label><label><input type="radio" name="activite" value="École, cours"><span>École, cours</span></label><label><input type="radio" name="activite" value="Artisanat"><span>Artisanat</span></label><label><input type="radio" name="activite" value="Autre"><span>Autre</span></label></fieldset>
+        <label class="champ"><span>Démarrage souhaité</span><select name="debut" id="debut"></select></label>
+        <label class="champ"><span>Votre projet <i>(facultatif)</i></span><textarea name="details" maxlength="1200" placeholder="Par exemple : montrer mon menu et recevoir des réservations"></textarea></label>
+        <p class="note">Pas besoin de numéro de téléphone : vous écrivez depuis votre WhatsApp.</p>
+        <fieldset class="accords"><legend class="vh">Accords</legend>
+          <label><input type="checkbox" name="c_cgv"><span>J’ai lu et j’accepte les <a href="conditions.html" target="_blank">conditions de service</a> et la <a href="remboursement.html" target="_blank">politique de remboursement</a>.</span></label>
+          <label><input type="checkbox" name="c_rgpd"><span>J’accepte que Babora utilise ces informations uniquement pour répondre à ma demande et réaliser mon site (<a href="confidentialite.html" target="_blank">confidentialité</a>).</span></label>
+          <label><input type="checkbox" name="c_age"><span>J’ai 18 ans ou plus, ou j’ai l’accord d’un parent ou tuteur légal.</span></label>
+        </fieldset>
+        <p class="erreur" id="err" role="alert"></p>
+        <div class="suite"><button type="button" class="lien" data-retour>Retour</button><button type="button" class="btn" data-suite>Voir le récapitulatif</button></div>
+      </div>
+      <div class="volet" data-v="3" hidden>
+        <h2 class="vh" tabindex="-1">Vérifiez et envoyez</h2>
+        <dl class="recap" id="recap"></dl>
+        <div class="payer"><a class="btn" id="part" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.200Zm4.500-6.100c-.2-.1-1.500-.7-1.700-.8s-.4-.1-.6.100-.7.800-.8 1-.3.200-.5.100a6.700 6.700 0 0 1-3.300-2.900c-.3-.4.300-.4.700-1.300a.5.500 0 0 0 0-.4l-.8-1.800c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.300 2.900 2.900 0 0 0-.9 2.200 5 5 0 0 0 1.100 2.700 11.500 11.500 0 0 0 4.400 3.900c1.600.7 2.300.8 3.100.600a2.600 2.600 0 0 0 1.700-1.200 2.100 2.100 0 0 0 .2-1.200c-.1-.1-.3-.2-.8-.400Z"/></svg>Envoyer ma commande sur WhatsApp</a><a class="btn clair" id="paye" href="#" target="_blank" rel="noopener">Payer l’acompte</a></div>
+        <p class="note">Paiement par carte bancaire ou PayPal, sur la page sécurisée de PayPal. Rien n’est débité sans votre accord. Après l’envoi, vous recevez un message pour transmettre vos photos et votre logo.</p>
+        <div class="suite"><button type="button" class="lien" data-retour>Modifier</button><span></span></div>
       </div>
     </form>
-
-    <div class="done" id="done">
-      <div class="check"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
-      <h2 style="font-size:2rem">Commande envoyée.</h2>
-      <p class="note">Si WhatsApp ne s'est pas ouvert, <a data-wa href="#" target="_blank" rel="noopener">écrivez-nous ici</a> avec votre référence <b id="doneRef"></b>.</p>
-      <p style="margin-top:24px"><a class="btn ghost" href="index.html">Retour à l'accueil</a></p>
-    </div>
+    <div class="fini" id="fini" hidden><h2 tabindex="-1">Commande envoyée.</h2><p>Si WhatsApp ne s’est pas ouvert, <a data-wa href="#" target="_blank" rel="noopener">écrivez ici</a> avec votre référence <b id="ref"></b>.</p><p><a class="btn clair" href="./">Retour à l’accueil</a></p></div>
   </div>
-
-  <aside class="summary rv" style="--d:.5s">
-    <span class="mono">Votre commande</span>
-    <h3 id="sName">Vitrine</h3>
-    <div class="big" id="sPrice">79 €</div>
-    <span class="tiny" id="sNote">Acompte de 39,50 € au démarrage</span>
-    <ul>
-      <li><span>Places libres en <span data-mois></span></span><span><span data-restantes></span> / <span data-total></span></span></li>
-      <li><span>Démarrage possible</span><span data-demarrage></span></li>
-      <li><span>Contact</span><span>par message uniquement</span></li>
-    </ul>
-    <span class="tiny">Paiement en deux fois · carte bancaire ou PayPal · prix finaux, sans frais ajoutés</span>
-  </aside>
-</main>
-
-<footer><div class="wrap mono"><span>© <span data-year></span> Babora</span><span><a href="index.html">Accueil</a> · <a href="mentions.html">Mentions</a> · <a href="conditions.html">Conditions</a> · <a href="remboursement.html">Remboursement</a> · <a href="confidentialite.html">Confidentialité</a> · <a href="#" data-consent-open>Préférences</a></span></div></footer>
-
-<script src="assets/config.js"></script>
-<script src="assets/consent.js"></script>
-<script src="assets/site.js"></script>
+  <aside class="apercu" aria-label="Votre commande"><div class="vue" id="vue" aria-hidden="true"><img alt="" decoding="async"><canvas></canvas></div>
+    <div class="bon"><h2 id="sn">Vitrine</h2><p class="px" id="sp">79 €</p><p id="sa">Acompte de 39,50 € au démarrage</p>
+    <dl><div><dt>Places libres en <span id="mois">janvier</span></dt><dd id="lib">2 sur 3</dd></div><div><dt>Démarrage possible</dt><dd id="dem"></dd></div><div><dt>Contact</dt><dd>Par message</dd></div></dl>
+    <p class="note">Paiement en deux fois, prix finaux, sans frais ajoutés.</p></div></aside>
+</div></main>
+<footer class="pied sombre"><div class="large">
+  <div class="g">
+    <div><span class="logo"><svg viewBox="0 -164 498.96 164" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M0 0L0 -164L20 -164L20 -106L37 -106A37 37 0 0 1 74 -69L74 0ZM87 0L87 -69A37 37 0 0 1 124 -106L161 -106L161 0ZM174 0L174 -164L194 -164L194 -106L211 -106A37 37 0 0 1 248 -69L248 0ZM261 0L261 -71A35 35 0 0 1 296 -106A35 35 0 0 1 331 -71L331 0ZM344 0L344 -106L381 -106A37 37 0 0 1 416.9 -77.95L405.26 -75.05A25 25 0 0 0 381 -94A17 25 0 0 0 364 -69L364 0ZM424.96 0L424.96 -69A37 37 0 0 1 461.96 -106L498.96 -106L498.96 0ZM20 -10L20 -73A21 21 0 0 1 41 -94A21 21 0 0 1 62 -73L62 -10ZM99 -10L99 -73A21 21 0 0 1 120 -94A21 21 0 0 1 141 -73L141 -10ZM194 -10L194 -73A21 21 0 0 1 215 -94A21 21 0 0 1 236 -73L236 -10ZM273 -10L273 -71A23 23 0 0 1 296 -94A23 23 0 0 1 319 -71L319 -10ZM436.96 -10L436.96 -73A21 21 0 0 1 457.96 -94A21 21 0 0 1 478.96 -73L478.96 -10Z"/><path class="portes" d="M20 -10L20 -73A21 21 0 0 1 41 -94A21 21 0 0 1 62 -73L62 -10ZM99 -10L99 -73A21 21 0 0 1 120 -94A21 21 0 0 1 141 -73L141 -10ZM194 -10L194 -73A21 21 0 0 1 215 -94A21 21 0 0 1 236 -73L236 -10ZM273 -10L273 -71A23 23 0 0 1 296 -94A23 23 0 0 1 319 -71L319 -10ZM436.96 -10L436.96 -73A21 21 0 0 1 457.96 -94A21 21 0 0 1 478.96 -73L478.96 -10Z"/></svg></span><p>Studio web indépendant à Casablanca. En arabe, <i lang="ar-Latn">bab</i> veut dire porte.</p></div>
+    <div><h2>Le site</h2><ul><li><a href="./#projets">Projets</a></li><li><a href="./#services">Services</a></li><li><a href="./#prix">Prix</a></li><li><a href="lab.html">Le Labo</a></li><li><a href="commander.html">Commander</a></li></ul></div>
+    <div><h2>Infos légales</h2><ul><li><a href="mentions.html">Mentions légales</a></li><li><a href="conditions.html">Conditions</a></li><li><a href="remboursement.html">Remboursement</a></li><li><a href="confidentialite.html">Confidentialité</a></li><li><a href="cookies.html">Cookies</a></li></ul></div>
+    <div><h2>Vous</h2><ul><li><a data-wa href="https://wa.me/212614325435" target="_blank" rel="noopener">Écrire sur WhatsApp</a></li><li><a href="mes-donnees.html">Mes données</a></li><li><button type="button" data-consent-open>Gérer mes préférences</button></li><li><button type="button" id="partager">Partager ce site</button></li></ul></div>
+  </div>
+  <div class="f"><span>© <span id="an">2026</span> Babora, Casablanca</span><span>Dessiné et codé au Maroc</span></div>
+</div></footer>
 <script>
-const FORMULES = {
-  "essentiel":  {nom:"Essentiel",  prix:39},
-  "vitrine":    {nom:"Vitrine",    prix:79},
-  "entretien":  {nom:"Entretien",  prix:9, mensuel:true},
-  "sur-mesure": {nom:"Sur mesure", prix:null}
-};
-const form = $("#form");
-let step = 1;
-const dh = n => n.toLocaleString("fr-FR", { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 }).replace(/\u202f|\u00a0/g, " ") + " €";
-const esc = s => s.replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-
-const pre = new URLSearchParams(location.search).get("formule");
-if (pre && FORMULES[pre]) form.querySelector(`input[value="${pre}"]`).checked = true;
-
-/* Semaines de démarrage */
-const deb = $("#debut");
-for (let i = 0; i < 5; i++) {
-  const d = new Date(nextStart); d.setDate(d.getDate() + i * 7);
-  const o = document.createElement("option");
-  o.textContent = (i === 0 ? "Dès que possible · " : "") + `semaine du ${d.getDate()} ${MOIS[d.getMonth()]}`;
-  deb.append(o);
-}
-deb.append(new Option("Pas pressé, à discuter"));
-
-const acompteOf = f => f.prix ? (f.mensuel ? f.prix : f.prix / 2) : null;
-function updateSummary(){
-  const f = FORMULES[form.formule.value];
-  $("#sName").textContent = f.nom;
-  const p = $("#sPrice"); p.style.opacity = 0;
-  setTimeout(() => { p.textContent = f.prix ? dh(f.prix) + (f.mensuel ? " / mois" : "") : "Sur devis"; p.style.opacity = 1; }, 150);
-  const a = acompteOf(f);
-  $("#sNote").textContent = !a ? "Devis gratuit sous 48h" : f.mensuel ? "Premier mois à payer au démarrage" : `Acompte de ${dh(a)} au démarrage`;
-}
-form.addEventListener("change", e => { if (e.target.name === "formule") updateSummary(); });
-updateSummary();
-
-function show(n){
-  const back = n < step; step = n;
-  $$(".pane").forEach(p => { p.classList.toggle("on", +p.dataset.pane === n); p.classList.toggle("back", back); });
-  [1,2,3].forEach(i => $("#t"+i).classList.toggle("on", i <= n));
-  scrollTo({top: 0, behavior: "smooth"});
-}
-
-function valid(){
-  let ok = true;
-  $$("[data-req]").forEach(f => { const bad = !$("input", f).value.trim(); f.classList.toggle("bad", bad); if (bad) ok = false; });
-  $("#err").textContent = ok ? "" : "Merci de remplir les champs en rouge.";
-  if (!ok) return false;
-  const miss = ["c_cgv", "c_rgpd", "c_age"].filter(n => !form[n].checked);
-  $$(".ck").forEach(l => l.classList.toggle("bad", miss.includes($("input", l).name)));
-  if (miss.length) { $("#err").textContent = "Merci de cocher les trois cases pour continuer."; return false; }
-  return true;
-}
-$$("[data-req] input").forEach(i => i.addEventListener("input", () => i.closest(".field").classList.remove("bad")));
-
-let ref = "";
-function buildRecap(){
-  const f = FORMULES[form.formule.value];
-  ref = "BB-" + iso(new Date()).slice(2).replace(/-/g, "") + "-" + Math.floor(100 + Math.random() * 900);
-  const a = acompteOf(f);
-  const v = k => form[k].value.trim();
-  const rows = [
-    ["Référence", ref], ["Formule", f.nom],
-    ["Prix", f.prix ? dh(f.prix) + (f.mensuel ? " / mois" : "") : "Sur devis"],
-    ["Nom", v("nom")],
-    ["Commerce", v("commerce") + ", " + v("ville")],
-    ["Activité", form.activite.value], ["Démarrage", deb.value]
-  ];
-  if (v("details")) rows.push(["Projet", v("details")]);
-  if (a) rows.push([f.mensuel ? "À payer pour démarrer" : "Acompte (50%)", dh(a)]);
-  $("#recap").innerHTML = rows.map(([k, x], i) => `<div class="${a && i === rows.length - 1 ? "tot" : ""}"><span>${k}</span><span>${esc(x)}</span></div>`).join("");
-
-  const msg = "Bonjour Babora, je souhaite commander un site.\n\n" + rows.map(([k, x]) => `${k} : ${x}`).join("\n");
-  let html = `<a class="btn wa" id="send" href="${wa(msg)}" target="_blank" rel="noopener">Envoyer ma commande sur WhatsApp <span class="arr">→</span></a>`;
-  const PAY = CONFIG.paiement || {}, link = PAY[form.formule.value] || PAY.libre;
-  if (link) html += a
-    ? `<a class="btn paypal" href="${link}" target="_blank" rel="noopener">Payer ${f.mensuel ? "le premier mois" : "l'acompte"} · ${dh(a)} · carte ou PayPal</a>`
-    : `<a class="btn paypal" href="${link}" target="_blank" rel="noopener">Payer un montant convenu · carte ou PayPal</a>`;
-  else html += `<span class="btn off">Paiement en ligne bientôt disponible</span>`;
-  $("#pay").innerHTML = html;
-  $("#send").addEventListener("click", () => setTimeout(() => {
-    form.style.display = "none"; $(".track").style.display = "none";
-    $("#doneRef").textContent = ref; $("#done").classList.add("on");
-  }, 400));
-}
-
-form.addEventListener("click", e => {
-  const next = e.target.closest("[data-next]"), prev = e.target.closest("[data-prev]");
-  if (next) { if (step === 2) { if (!valid()) return; buildRecap(); } show(step + 1); }
-  if (prev) show(step - 1);
-});
-</script>
+(function(){var B=window.BB={},R=Math.PI/180;
+/* minutes entre UTC et Casablanca, quel que soit l'appareil */
+B.ecart=function(d){try{var h=0,m=0;new Intl.DateTimeFormat("en-GB",{timeZone:"Africa/Casablanca",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).formatToParts(d).forEach(function(q){if(q.type=="hour")h=+q.value;if(q.type=="minute")m=+q.value});var e=h*60+m-d.getUTCHours()*60-d.getUTCMinutes();return e>720?e-1440:e<-720?e+1440:e}catch(x){return 0}};
+/* lever et coucher du soleil a Casablanca, en minutes locales */
+B.soleil=function(d){var g=2*Math.PI/365*(Math.floor((d-Date.UTC(d.getUTCFullYear(),0,1))/864e5)+.5),c=Math.cos,s=Math.sin,eq=229.18*(75e-6+.001868*c(g)-.032077*s(g)-.014615*c(2*g)-.040849*s(2*g)),de=.006918-.399912*c(g)+.070257*s(g)-.006758*c(2*g)+907e-6*s(2*g)-.002697*c(3*g)+.00148*s(3*g),la=33.5731*R,a=Math.acos(c(90.833*R)/(c(la)*c(de))-Math.tan(la)*Math.tan(de))/R,m=720+4*7.5898-eq+B.ecart(d);return{lever:m-4*a,coucher:m+4*a}};
+B.minute=function(d){return(d.getUTCHours()*60+d.getUTCMinutes()+d.getUTCSeconds()/60+B.ecart(d)+1440)%1440};
+/* minute -> u (place du soleil, 0 a 1) et h (sa hauteur, negative la nuit) */
+B.lumiere=function(m,l){if(m>=l.lever&&m<=l.coucher){var u=(m-l.lever)/(l.coucher-l.lever),h=Math.max(3,52*Math.pow(Math.sin(Math.PI*u),.9)),b=Math.min(m-l.lever,l.coucher-m)/14;return{u:u,h:b<1?h*Math.max(0,b):h}}var e=m<l.lever?l.lever-m:m-l.coucher;e=Math.min(e,1440-e);return{u:m<l.lever&&m>180?0:1,h:-Math.min(18,e*.21)}};
+/* quelle part de la rue on voit, en metres */
+B.debout=function(W,H){return W<900||W/H<1.12};
+B.vue=function(W,H){var s,w;if(B.debout(W,H)){s=W/(W<560?6.05:W<760?6.9:8.2);w=W/s;return{x:-.42-w/2,z:-1.33+H/s,w:w,h:H/s,s:s}}s=Math.min(Math.max(H/6.85,W/10.6),H/6.5);w=W/s;return{x:3-w,z:H/s-1.3,w:w,h:H/s,s:s}};
+B.cadre=function(p){return p?{d:"p",x0:-3.95,z1:9,w:6.95,h:10}:{d:"g",x0:-7.6,z1:9,w:11,h:10}};
+/* place l'image d'attente ; elle descend 35 cm plus bas que les couches */
+B.pose=function(im,W,H){var v=B.vue(W,H),c=B.cadre(B.debout(W,H)),t=im.style;t.width=c.w*v.s+"px";t.height=(c.h+.35)*v.s+"px";t.left=(c.x0-v.x)*v.s+"px";t.top=(v.z-c.z1)*v.s+"px";return c};
+B.image=function(e){return e.h<-8?"nuit":e.h<.5?"brune":e.u<.33?"matin":e.u<.67?"midi":"soir"};
+})();</script>
+<script src="assets/config.js"></script>
+<script src="assets/consent.js" defer></script>
+<script src="assets/commun.js" defer></script>
+<script src="assets/vitrine.js" defer></script>
+<script src="assets/mini.js" defer></script>
+<script src="assets/commander.js" defer></script>
 </body>
 </html>
